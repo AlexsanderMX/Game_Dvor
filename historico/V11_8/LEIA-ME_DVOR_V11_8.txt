@@ -1,0 +1,54 @@
+ДВОР — PÁTIO · V11.8
+====================
+
+ARQUIVO PRINCIPAL
+- DVOR_Patio_V11_8_PTBR.html
+
+EXECUÇÃO NO ARCH LINUX
+1. Extraia todos os arquivos do ZIP para uma pasta.
+2. Abra um terminal dentro dessa pasta.
+3. Execute:
+   chmod +x INICIAR_DVOR_V11_8.sh
+   ./INICIAR_DVOR_V11_8.sh
+4. O inicializador abre o servidor HTTP local na porta 8017 e abre o navegador.
+5. Para encerrar, pressione CTRL+C no terminal.
+
+Use o servidor local para manter salvamentos e configurações persistentes.
+
+CONTROLES
+WASD        movimentar
+SHIFT       correr
+MOUSE       olhar (ponteiro capturado)
+E           interagir / abrir ou fechar portas próximas
+L           lanterna
+M           silenciar / restaurar áudio
+J           livro de ocorrências
+K           mapa
+T           relógio de pulso
+F1          manual de controles em PT-BR
+F6          terminal da guarita (somente dentro dela)
+CTRL+F3     diagnóstico de desempenho
+ESC         pausar / fechar interfaces
+
+Celular: lado esquerdo move; lado direito olha; botões E, lanterna e J.
+
+V11.8
+- Chave 47 apoiada no tampo do armário do arquivo.
+- Sedãs procedurais mais completos, com formas, vidros, rodas e detalhes automotivos.
+- Manual F1, também acessível no menu principal e no menu de pausa.
+- Evento único de aparição de Anya, registrado no livro e no salvamento, com redução de tremor respeitada.
+- Correção da indicação de atalhos do terminal CRT.
+- Diagnóstico de cena ampliado.
+
+DEPENDÊNCIAS E ASSETS
+Three.js r128 e GLTFLoader são carregados por CDN. Texturas Poly Haven são opcionais e carregadas remotamente. Modelos GLB externos não estão incorporados neste ZIP. Consulte ASSET_CREDITS_V11_8.md.
+
+Para baixar o recurso opcional de carro coberto (Poly Haven CC0), execute `./baixar_modelos.sh`. Ele não é o modelo dos três sedãs procedurais.
+
+LIMITAÇÕES DE VALIDAÇÃO
+O código e os scripts passam por checagens estáticas; o carregamento WebGL, a aparência dos modelos remotos, o áudio e o comportamento em diferentes drivers precisam ser confirmados no Chromium do sistema. Consulte RELATORIO_TECNICO_V11_8.md.
+
+
+CORREÇÃO V11.8
+- Corrigido erro fatal na construção da carroceria procedural: THREE.Shape usa closePath(), não close().
+- Esta falha impedia a montagem da cena e gerava a mensagem "profile.close is not a function".

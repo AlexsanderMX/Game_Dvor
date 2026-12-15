@@ -1,0 +1,10 @@
+ДВОР — PÁTIO V11.19
+Correção da entrada oeste da sala de aquecimento (sala das xícaras).
+
+1. Extraia todo o conteúdo do ZIP para uma pasta nova.
+2. Execute:
+   chmod +x INICIAR_DVOR_V11_19.sh
+   ./INICIAR_DVOR_V11_19.sh
+
+A versão anterior deve ser encerrada com CTRL+C antes de iniciar esta.
+A iluminação global não foi alterada nesta revisão.

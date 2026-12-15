@@ -1,0 +1,2 @@
+Os modelos GLB opcionais são instalados por ../baixar_modelos_3d.sh na raiz do pacote.
+Consulte ASSET_CREDITS.md para origem e licença.

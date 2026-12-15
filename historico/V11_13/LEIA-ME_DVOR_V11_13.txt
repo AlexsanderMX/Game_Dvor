@@ -1,0 +1,17 @@
+ДВОР — PÁTIO V11.13
+
+1. Extraia o ZIP completo, preservando a pasta assets/.
+2. Inicie no Arch Linux:
+   chmod +x INICIAR_DVOR_V11_13.sh
+   ./INICIAR_DVOR_V11_13.sh
+3. O navegador abrirá http://127.0.0.1:8020/ .
+4. Para encerrar o servidor, volte ao terminal e pressione CTRL+C.
+
+CORREÇÃO V11.13 — PASSAGEM DA ENTRADA 3:
+- Removida a parede transversal no final do corredor que aparecia como um painel branco atrás da porta.
+- Removido o colisor invisível na mesma coordenada; agora a passagem atravessa o bloco e sai pela fachada oposta.
+- Mantidas as duas paredes laterais, o forro, o piso, a iluminação e os objetos das missões do vestíbulo.
+- Mantida a porta externa funcional e sua interação com E.
+- A auditoria estrutural agora registra explicitamente a ausência da parede e do colisor de fechamento.
+
+A cena não foi validada visualmente nesta sessão; as verificações realizadas são estáticas e de integridade do pacote.
