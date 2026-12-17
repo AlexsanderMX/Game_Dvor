@@ -1,12 +1,20 @@
 # ДВОР (DVOR)
-
 ### Um conjunto habitacional esquecido. Uma madrugada interminável. Uma história que nunca terminou.
 
-\<p align="center">   \<img src="[https://upload.wikimedia.org/wikipedia/commons/b/b8/Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter%2C_Lovozero.jpg](https://upload.wikimedia.org/wikipedia/commons/b/b8/Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter%2C_Lovozero.jpg)" alt="Conjunto de casas e edifícios residenciais soviéticos durante o inverno, em Lovozero — referência visual para DVOR" width="100%"> \</p>
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter%2C_Lovozero.jpg" alt="Conjunto de casas e edifícios residenciais soviéticos durante o inverno, em Lovozero — referência visual para DVOR" width="100%">
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-orange?style=for-the-badge](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-orange?style=for-the-badge)" alt="Em desenvolvimento">   \<img src="[https://img.shields.io/badge/PLATAFORMA-NAVEGADOR-blue?style=for-the-badge](https://img.shields.io/badge/PLATAFORMA-NAVEGADOR-blue?style=for-the-badge)" alt="Navegador">   \<img src="[https://img.shields.io/badge/GÊNERO-TERROR%20PSICOLÓGICO-8B0000?style=for-the-badge](https://img.shields.io/badge/GÊNERO-TERROR%20PSICOLÓGICO-8B0000?style=for-the-badge)" alt="Terror psicológico">   \<img src="[https://img.shields.io/badge/PROJETO-EXPERIMENTO%20COM%20IA-7652A5?style=for-the-badge](https://img.shields.io/badge/PROJETO-EXPERIMENTO%20COM%20IA-7652A5?style=for-the-badge)" alt="Experimento com IA"> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-orange?style=for-the-badge" alt="Em desenvolvimento">
+  <img src="https://img.shields.io/badge/PLATAFORMA-NAVEGADOR-blue?style=for-the-badge" alt="Navegador">
+  <img src="https://img.shields.io/badge/GÊNERO-TERROR%20PSICOLÓGICO-8B0000?style=for-the-badge" alt="Terror psicológico">
+  <img src="https://img.shields.io/badge/PROJETO-EXPERIMENTO%20COM%20IA-7652A5?style=for-the-badge" alt="Experimento com IA">
+</p>
 
-\<p align="center">   \<b>ДВОР\</b> é um experimento independente de desenvolvimento de jogos 3D para navegador, combinando inteligência artificial, programação, narrativa ambiental e direção artística inspirada na arquitetura soviética e na estética Russian Doomer. \</p>
+<p align="center">
+  <b>ДВОР</b> é um experimento independente de desenvolvimento de jogos 3D para navegador, combinando inteligência artificial, programação, narrativa ambiental e direção artística inspirada na arquitetura soviética e na estética Russian Doomer.
+</p>
 
 > **Aviso:** o jogo está em desenvolvimento ativo. História, imagens de referência e funcionalidades planejadas podem não corresponder integralmente à versão jogável atual. As fotografias desta página são referências externas de atmosfera e arquitetura — não são capturas de tela do jogo.
 
@@ -18,7 +26,7 @@
 
 Ambientado em uma cidade industrial fictícia da Rússia pós-soviética, em fevereiro de 1994, o jogo coloca o jogador na posição de um vigia noturno responsável por um conjunto habitacional construído durante o período soviético.
 
-O trabalho parece simples: realizar cinco rondas, inspecionar os edifícios, verificar as instalações, registrar ocorrências, observar o parquinho e devolver as chaves ao amanhecer.
+O trabalho parece simples: realizar cinco rondas, inspecionar os edifícios e as instalações, registrar ocorrências e cumprir o turno até as 06h. Ao longo da madrugada, o vigia precisa comparar o que encontra no conjunto com os registros deixados pelos antigos moradores.
 
 Entretanto, conforme a madrugada avança, pequenos acontecimentos começam a apresentar características inexplicáveis. Uma janela permanece iluminada em um apartamento aparentemente vazio. Correspondências antigas continuam chegando. Uma música distante toca durante a madrugada. Um balanço range sem vento.
 
@@ -30,20 +38,20 @@ O jogador não é um investigador paranormal, um policial ou um herói. É apena
 
 ## Informações gerais
 
-| Característica       | Descrição                                |
-| -------------------- | ---------------------------------------- |
-| Nome                 | ДВОР (DVOR)                              |
-| Significado          | Pátio / Quintal                          |
-| Gênero               | Terror psicológico e exploração          |
-| Perspectiva          | Primeira pessoa                          |
-| Ambientação          | Rússia pós-soviética                     |
-| Época                | Fevereiro de 1994                        |
-| Cenário              | Conjunto habitacional soviético fictício |
-| Plataforma           | Navegador                                |
-| Tecnologias centrais | HTML, CSS, JavaScript e Three.js/WebGL   |
-| Desenvolvimento      | Experimental e independente              |
-| Assistentes de IA    | ChatGPT e Claude                         |
-| Estado               | Em desenvolvimento ativo                 |
+| Característica | Descrição |
+|---|---|
+| Nome | ДВОР (DVOR) |
+| Significado | Pátio / Quintal |
+| Gênero | Terror psicológico e exploração |
+| Perspectiva | Primeira pessoa |
+| Ambientação | Rússia pós-soviética |
+| Época | Fevereiro de 1994 |
+| Cenário | Conjunto habitacional soviético fictício |
+| Plataforma | Navegador |
+| Tecnologias centrais | HTML, CSS, JavaScript e Three.js/WebGL |
+| Desenvolvimento | Experimental e independente |
+| Assistentes de IA | ChatGPT e Claude |
+| Estado | Em desenvolvimento ativo |
 
 ## História
 
@@ -55,19 +63,19 @@ Após o fim da União Soviética, a cidade atravessa um período de dificuldades
 
 O complexo residencial conhecido como **Bloco 17** ainda abriga algumas famílias, mas apresenta sinais de abandono e deterioração. Seus edifícios de concreto, corredores estreitos, instalações antigas e áreas externas cobertas de neve formam o cenário principal da experiência.
 
-O jogador é contratado temporariamente para substituir um vigia noturno que deixou de comparecer ao trabalho. Ao chegar, recebe uma pequena guarita, uma lanterna, um molho de chaves, um rádio e um livro de ocorrências.
+O jogador assume um novo turno como vigia noturno do Bloco 17. Na guarita, encontra os equipamentos de trabalho: uma lanterna, um molho de chaves, um rádio, o terminal CRT e o livro de ocorrências.
 
-O expediente começa às 23h40. A previsão é de neve durante toda a madrugada.
+O expediente começa às 23h40 de 14 de fevereiro de 1994 e atravessa a madrugada até as 06h de 15 de fevereiro.
 
 ### O desaparecimento de Anya
 
-Treze anos antes, em fevereiro de 1981, uma menina chamada Anya desapareceu no Bloco 17. Ela tinha aproximadamente oito anos e morava com sua mãe, Elena.
+Treze anos antes, em 14 de fevereiro de 1981, Anna Mikhailovna Sokolova, conhecida como Anya, desapareceu no Bloco 17. Ela tinha seis anos e morava com seus pais, Elena Sokolova e Mikhail Petrov, no apartamento 47.
 
-Anya costumava brincar no parquinho e esperar sua mãe voltar para casa. Segundo os registros oficiais, mãe e filha teriam deixado a cidade. Entretanto, existem inconsistências nessa versão.
+Anya costumava brincar no parquinho e esperar sua mãe voltar para casa. O cadastro habitacional registra uma transferência de Elena e Anya, mas não informa o destino nem apresenta recibo de chegada. Portanto, o documento não comprova que mãe e filha tenham deixado o conjunto ou a cidade.
 
 O apartamento permaneceu fechado, brinquedos foram abandonados e fotografias continuaram espalhadas pelo interior. Alguns moradores afirmam que ouviram uma criança chorando durante várias noites. Outros dizem ter visto Anya no parquinho muito depois de seu suposto desaparecimento.
 
-O antigo vigia também deixou registros estranhos relacionados à menina. Durante as cinco rondas, o protagonista começa a encontrar documentos, fotografias, gravações e vestígios de uma história que deveria ter permanecido esquecida.
+O antigo vigia, Mikhail Petrov, deixou um caderno com registros relacionados à menina. Durante as cinco rondas, o protagonista encontra documentos, fotografias, gravações e vestígios que contradizem a versão administrativa do desaparecimento.
 
 **Mas será que Anya realmente desapareceu? Ou alguma coisa continua esperando naquele conjunto habitacional?**
 
@@ -79,9 +87,9 @@ A narrativa não pretende entregar todas as respostas. A ambiguidade faz parte d
 
 ### Brutalismo soviético e arquitetura panelki
 
-\<p align="center">
-&#x20; \<img src="[https://upload.wikimedia.org/wikipedia/commons/6/60/Soviet_apartment.jpg](https://upload.wikimedia.org/wikipedia/commons/6/60/Soviet_apartment.jpg)" alt="Fachada de um edifício residencial soviético em São Petersburgo" width="85%">
-\</p>
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Soviet_apartment.jpg" alt="Fachada de um edifício residencial soviético em São Petersburgo" width="85%">
+</p>
 
 O principal elemento arquitetônico é a construção residencial soviética, especialmente os edifícios pré-fabricados conhecidos como *panelki*.
 
@@ -98,9 +106,9 @@ A arquitetura não serve apenas como cenário. Ela participa da narrativa e repr
 
 ### Russian Doomer e melancolia urbana
 
-\<p align="center">
-&#x20; \<img src="[https://upload.wikimedia.org/wikipedia/commons/b/b8/Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter%2C_Lovozero.jpg](https://upload.wikimedia.org/wikipedia/commons/b/b8/Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter%2C_Lovozero.jpg)" alt="Edifícios residenciais soviéticos e casas cobertas de neve em Lovozero" width="85%">
-\</p>
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter%2C_Lovozero.jpg" alt="Edifícios residenciais soviéticos e casas cobertas de neve em Lovozero" width="85%">
+</p>
 
 A estética Russian Doomer é uma das principais referências visuais e emocionais do projeto. Ela influencia a representação da solidão urbana, da melancolia, da decadência e da sensação de isolamento.
 
@@ -110,25 +118,25 @@ A intenção é fazer o jogador sentir que está em uma cidade que continua func
 
 ### Corredores, escadarias e interiores residenciais
 
-\<p align="center">
-&#x20; \<img src="[https://upload.wikimedia.org/wikipedia/commons/9/98/Russian_stairwell.JPG](https://upload.wikimedia.org/wikipedia/commons/9/98/Russian_stairwell.JPG)" alt="Escadaria de um edifício residencial em Astrakhan, Rússia" width="85%">
-\</p>
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Russian_stairwell.JPG" alt="Escadaria de um edifício residencial em Astrakhan, Rússia" width="85%">
+</p>
 
 Os ambientes internos devem apresentar concreto, pintura desgastada, iluminação fraca, corrimãos metálicos, portas antigas, caixas de correspondência e sinais de uso prolongado. A intenção é criar espaços comuns reconhecíveis, mas desconfortáveis quando percorridos durante a madrugada.
 
 ### Parquinho soviético
 
-\<p align="center">
-&#x20; \<img src="[https://upload.wikimedia.org/wikipedia/commons/b/bc/Soviet_playground_Rocket.jpg](https://upload.wikimedia.org/wikipedia/commons/b/bc/Soviet_playground_Rocket.jpg)" alt="Estrutura metálica de parquinho soviético em um pátio residencial" width="65%">
-\</p>
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Soviet_playground_Rocket.jpg" alt="Estrutura metálica de parquinho soviético em um pátio residencial" width="65%">
+</p>
 
 O parquinho é um dos espaços centrais da narrativa. Equipamentos metálicos antigos, balanços, estruturas de escalada e brinquedos desgastados representam a infância interrompida e a memória dos antigos moradores.
 
 ### Interiores e objetos de época
 
-\<p align="center">
-&#x20; \<img src="[https://upload.wikimedia.org/wikipedia/commons/0/04/Apartment_Interior_Moscow_1964.jpg](https://upload.wikimedia.org/wikipedia/commons/0/04/Apartment_Interior_Moscow_1964.jpg)" alt="Interior histórico de edifício em Moscou, referência de mobiliário e objetos de época" width="85%">
-\</p>
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Apartment_Interior_Moscow_1964.jpg" alt="Interior histórico de edifício em Moscou, referência de mobiliário e objetos de época" width="85%">
+</p>
 
 Os apartamentos e a guarita devem transmitir a presença de pessoas que viveram ali. Móveis antigos, calendários, fotografias, rádios, papéis, utensílios domésticos e pequenos objetos pessoais ajudam a contar histórias sem depender de explicações diretas.
 
@@ -140,14 +148,14 @@ Os efeitos são utilizados como complemento da atmosfera e não como substitutos
 
 ### Paleta visual
 
-| Elemento                | Direção visual                         |
-| ----------------------- | -------------------------------------- |
-| Exterior                | Azul-acinzentado                       |
-| Neve                    | Branco frio e dessaturado              |
-| Concreto                | Cinza envelhecido                      |
-| Iluminação urbana       | Âmbar                                  |
-| Corredores              | Amarelo antigo e sombras profundas     |
-| Ambientes industriais   | Cinza, ferrugem e tons escuros         |
+| Elemento | Direção visual |
+|---|---|
+| Exterior | Azul-acinzentado |
+| Neve | Branco frio e dessaturado |
+| Concreto | Cinza envelhecido |
+| Iluminação urbana | Âmbar |
+| Corredores | Amarelo antigo e sombras profundas |
+| Ambientes industriais | Cinza, ferrugem e tons escuros |
 | Aparições sobrenaturais | Contraste baixo e presença inquietante |
 
 O contraste entre o frio do exterior e a iluminação quente de alguns ambientes internos é fundamental para a identidade do jogo.
@@ -180,15 +188,15 @@ Ela não funciona como um inimigo convencional. Sua presença deve provocar dúv
 
 O jogador assume o papel de um vigia noturno. A experiência é construída em torno de cinco rondas que acontecem durante uma única madrugada.
 
-| Ronda | Capítulo                             | Horário     |
-| ----- | ------------------------------------ | ----------- |
-| 01    | Обычная смена — Turno comum          | 23h40–00h30 |
-| 02    | Чужие вещи — Pertences de alguém     | 00h30–01h30 |
-| 03    | Девочка во дворе — A menina no pátio | 01h30–02h30 |
-| 04    | Архив — Arquivo                      | 02h30–04h00 |
-| 05    | До рассвета — Antes do amanhecer     | 04h00–06h00 |
+| Ronda | Capítulo | Horário |
+|---|---|---|
+| 01 | O Turno Registrado | 23h40–00h30 |
+| 02 | Pertences de Alguém | 00h30–01h30 |
+| 03 | A Menina no Pátio | 01h30–02h30 |
+| 04 | O Que o Arquivo Esconde | 02h30–04h00 |
+| 05 | O Nome que Falta | 04h00–06h00 |
 
-Cada ronda apresenta novos acontecimentos, documentos, objetos e descobertas.
+A versão V11.36 organiza a campanha em 17 tarefas: três nas quatro primeiras rondas e cinco na última. Cada etapa apresenta novos acontecimentos, documentos, objetos e descobertas. A quinta ronda continua até o retorno ao balanço e ao encerramento do registro às 06h.
 
 ### Mecânicas e sistemas
 
@@ -210,7 +218,7 @@ O escopo de desenvolvimento contempla:
 - Eventos narrativos e aparições sobrenaturais.
 - Ambiência sonora e áudio posicional.
 
-**Observação:** ДВОР ainda está em desenvolvimento. Nem todos os sistemas e acontecimentos descritos nesta apresentação necessariamente estão implementados ou disponíveis em todas as versões jogáveis.
+**Encerramento da campanha:** depois de concluir as tarefas e consultar o material disponível no terminal CRT, o jogador recebe uma ligação e precisa escolher como registrar o caso: retificar a ficha para indicar Anya como desaparecida, com último local conhecido no pátio e transferência não comprovada, ou manter a classificação administrativa de transferência. São dois desfechos, e nenhum deles revela o paradeiro físico de Anya.\n\n**Observação:** ДВОР ainda está em desenvolvimento. Nem todos os sistemas e acontecimentos descritos nesta apresentação necessariamente estão implementados ou disponíveis em todas as versões jogáveis.
 
 ## O mundo de ДВОР
 
@@ -258,15 +266,11 @@ Em vez de utilizar a IA apenas para gerar pequenos trechos de código ou respond
 
 ### Inteligências artificiais utilizadas
 
-\<p align="center">
-&#x20; \<img src="[https://cdn.simpleicons.org/openai/74AA9C](https://cdn.simpleicons.org/openai/74AA9C)" alt="OpenAI" width="54">
-&#x20; \&nbsp;\&nbsp;\&nbsp;\&nbsp;
-&#x20; \<img src="[https://cdn.simpleicons.org/anthropic/D97757](https://cdn.simpleicons.org/anthropic/D97757)" alt="Anthropic" width="54">
-\</p>
+As ferramentas de inteligência artificial utilizadas no desenvolvimento são apresentadas abaixo em formato Markdown, sem HTML incorporado.
 
 #### ChatGPT — OpenAI
 
-
+[![ChatGPT — OpenAI](https://img.shields.io/badge/ChatGPT-OpenAI-74AA9C?style=for-the-badge)](https://chatgpt.com/)
 
 O ChatGPT participa do processo de desenvolvimento como ferramenta de assistência técnica e criativa. Entre as atividades em que é utilizado estão:
 
@@ -283,7 +287,7 @@ O ChatGPT participa do processo de desenvolvimento como ferramenta de assistênc
 
 #### Claude — Anthropic
 
-
+[![Claude — Anthropic](https://img.shields.io/badge/Claude-Anthropic-D97757?style=for-the-badge)](https://claude.ai/)
 
 Claude também participa do processo como assistente de programação e desenvolvimento. Seu uso envolve:
 
@@ -334,27 +338,27 @@ Essas perguntas fazem parte do propósito experimental de ДВОР.
 
 ## Tecnologias utilizadas
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)" alt="HTML5">
-&#x20; \<img src="[https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)" alt="CSS3">
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" alt="JavaScript">
-&#x20; \<img src="[https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white](https://img.shields.io/badge/Three.js-000000?style=for-the-badge\&logo=threedotjs\&logoColor=white)" alt="Three.js">
-&#x20; \<img src="[https://img.shields.io/badge/WebGL-990000?style=for-the-badge&logo=webgl&logoColor=white](https://img.shields.io/badge/WebGL-990000?style=for-the-badge\&logo=webgl\&logoColor=white)" alt="WebGL">
-&#x20; \<img src="[https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white](https://img.shields.io/badge/Git-F05032?style=for-the-badge\&logo=git\&logoColor=white)" alt="Git">
-&#x20; \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub">
-&#x20; \<img src="[https://img.shields.io/badge/Blender-EA7600?style=for-the-badge&logo=blender&logoColor=white](https://img.shields.io/badge/Blender-EA7600?style=for-the-badge\&logo=blender\&logoColor=white)" alt="Blender">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js">
+  <img src="https://img.shields.io/badge/WebGL-990000?style=for-the-badge&logo=webgl&logoColor=white" alt="WebGL">
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
+  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+  <img src="https://img.shields.io/badge/Blender-EA7600?style=for-the-badge&logo=blender&logoColor=white" alt="Blender">
+</p>
 
-| Tecnologia | Aplicação no projeto                                    |
-| ---------- | ------------------------------------------------------- |
-| HTML5      | Estrutura da aplicação                                  |
-| CSS3       | Interface, menus e apresentação visual                  |
-| JavaScript | Lógica, mecânicas e sistemas do jogo                    |
-| Three.js   | Construção e renderização dos ambientes 3D              |
-| WebGL      | Renderização gráfica no navegador                       |
-| Git        | Controle de versões                                     |
-| GitHub     | Hospedagem do código e documentação                     |
-| Blender    | Modelagem e preparação de recursos 3D, quando utilizado |
+| Tecnologia | Aplicação no projeto |
+|---|---|
+| HTML5 | Estrutura da aplicação |
+| CSS3 | Interface, menus e apresentação visual |
+| JavaScript | Lógica, mecânicas e sistemas do jogo |
+| Three.js | Construção e renderização dos ambientes 3D |
+| WebGL | Renderização gráfica no navegador |
+| Git | Controle de versões |
+| GitHub | Hospedagem do código e documentação |
+| Blender | Modelagem e preparação de recursos 3D, quando utilizado |
 
 A lista deve ser mantida de acordo com as ferramentas e dependências efetivamente presentes na versão publicada do projeto.
 
@@ -438,14 +442,14 @@ Depois, acesse `http://localhost:8000`.
 
 Esta seção será atualizada conforme o desenvolvimento avançar. As capturas de tela devem representar a versão real do jogo, sem apresentar artes conceituais ou fotografias de referência como se fossem imagens da build jogável.
 
-| Captura           | Conteúdo                          |
-| ----------------- | --------------------------------- |
+| Captura | Conteúdo |
+|---|---|
 | Gameplay exterior | Pátio central durante a madrugada |
-| Gameplay interior | Corredores dos edifícios          |
-| Guarita           | Interior e equipamentos do vigia  |
-| Parquinho         | Área relacionada a Anya           |
-| Apartamento       | Exploração e narrativa ambiental  |
-| Interface         | Menu, mapa, relógio e salvamento  |
+| Gameplay interior | Corredores dos edifícios |
+| Guarita | Interior e equipamentos do vigia |
+| Parquinho | Área relacionada a Anya |
+| Apartamento | Exploração e narrativa ambiental |
+| Interface | Menu, mapa, relógio e salvamento |
 
 ## Referências e inspirações
 
@@ -477,13 +481,13 @@ A licença geral do projeto e as licenças dos recursos de terceiros devem ser r
 
 As fotografias abaixo são utilizadas exclusivamente para ilustrar referências visuais e arquitetônicas. Elas não representam capturas do jogo.
 
-| Imagem                                                                                                                                                                           | Autor                 | Licença e fonte                                                                         |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------- |
-| [Edifícios residenciais soviéticos no inverno, Lovozero](https://commons.wikimedia.org/wiki/File\:Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter,_Lovozero.jpg) | Videnslandskaber      | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)                           |
-| [Edifício residencial soviético em São Petersburgo](https://commons.wikimedia.org/wiki/File\:Soviet_apartment.jpg)                                                               | lafleur               | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)                               |
-| [Escadaria residencial em Astrakhan](https://commons.wikimedia.org/wiki/File\:Russian_stairwell.JPG)                                                                             | Robert Broadie        | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)                         |
-| [Estrutura de parquinho soviético](https://commons.wikimedia.org/wiki/File\:Soviet_playground_Rocket.jpg)                                                                        | Cmapm                 | [CC BY-SA 3.0 e GFDL 1.2 ou posterior](https://creativecommons.org/licenses/by-sa/3.0/) |
-| [Interior histórico em Moscou, 1964](https://commons.wikimedia.org/wiki/File\:Apartment_Interior_Moscow_1964.jpg)                                                                | Thomas Taylor Hammond | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)                         |
+| Imagem | Autor | Licença e fonte |
+|---|---|---|
+| [Edifícios residenciais soviéticos no inverno, Lovozero](https://commons.wikimedia.org/wiki/File:Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter,_Lovozero.jpg) | Videnslandskaber | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Edifício residencial soviético em São Petersburgo](https://commons.wikimedia.org/wiki/File:Soviet_apartment.jpg) | lafleur | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [Escadaria residencial em Astrakhan](https://commons.wikimedia.org/wiki/File:Russian_stairwell.JPG) | Robert Broadie | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Estrutura de parquinho soviético](https://commons.wikimedia.org/wiki/File:Soviet_playground_Rocket.jpg) | Cmapm | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Interior histórico em Moscou, 1964](https://commons.wikimedia.org/wiki/File:Apartment_Interior_Moscow_1964.jpg) | Thomas Taylor Hammond | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 Para reutilizar essas imagens fora deste README, consulte as páginas originais e cumpra os termos de atribuição e compartilhamento aplicáveis a cada licença.
 
@@ -501,12 +505,12 @@ O jogador precisa sentir que está em um lugar que existia antes de sua chegada 
 
 ---
 
-\<p align="center">
-&#x20; \<i>Пять обходов. Одна ночь. Девочка, которая всё ещё ждёт.\</i>
-&#x20; \<br>\<br>
-&#x20; \<b>Cinco rondas. Uma madrugada. Uma menina que continua esperando.\</b>
-\</p>
+<p align="center">
+  <i>Пять обходов. Одна ночь. Девочка, которая всё ещё ждёт.</i>
+  <br><br>
+  <b>Cinco rondas. Uma madrugada. Uma menina que continua esperando.</b>
+</p>
 
-\<p align="center">
-&#x20; \<sub>Projeto independente · Experimento com inteligência artificial · Em desenvolvimento contínuo\</sub>
-\</p>
+<p align="center">
+  <sub>Projeto independente · Experimento com inteligência artificial · Em desenvolvimento contínuo</sub>
+</p>
