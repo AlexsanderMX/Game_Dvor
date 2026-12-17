@@ -4,9 +4,9 @@
 
 \<p align="center">   \<img src="[https://upload.wikimedia.org/wikipedia/commons/b/b8/Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter%2C_Lovozero.jpg](https://upload.wikimedia.org/wikipedia/commons/b/b8/Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter%2C_Lovozero.jpg)" alt="Conjunto de casas e edifícios residenciais soviéticos durante o inverno, em Lovozero — referência visual para DVOR" width="100%"> \</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-orange?style=for-the-badge](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-orange?style=for-the-badge)" alt="Em desenvolvimento">   \<img src="[https://img.shields.io/badge/PLATAFORMA-NAVEGADOR-blue?style=for-the-badge](https://img.shields.io/badge/PLATAFORMA-NAVEGADOR-blue?style=for-the-badge)" alt="Navegador">   \<img src="[https://img.shields.io/badge/G%C3%8ANERO-TERROR%20PSICOL%C3%93GICO-8B0000?style=for-the-badge](https://img.shields.io/badge/G%C3%8ANERO-TERROR%20PSICOL%C3%93GICO-8B0000?style=for-the-badge)" alt="Terror psicológico">   \<img src="[https://img.shields.io/badge/PROJETO-EXPERIMENTO%20COM%20IA-7652A5?style=for-the-badge](https://img.shields.io/badge/PROJETO-EXPERIMENTO%20COM%20IA-7652A5?style=for-the-badge)" alt="Experimento com IA"> \</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-orange?style=for-the-badge](https://img.shields.io/badge/STATUS-EM%20DESENVOLVIMENTO-orange?style=for-the-badge)" alt="Em desenvolvimento">   \<img src="[https://img.shields.io/badge/PLATAFORMA-NAVEGADOR-blue?style=for-the-badge](https://img.shields.io/badge/PLATAFORMA-NAVEGADOR-blue?style=for-the-badge)" alt="Navegador">   \<img src="[https://img.shields.io/badge/GÊNERO-TERROR%20PSICOLÓGICO-8B0000?style=for-the-badge](https://img.shields.io/badge/GÊNERO-TERROR%20PSICOLÓGICO-8B0000?style=for-the-badge)" alt="Terror psicológico">   \<img src="[https://img.shields.io/badge/PROJETO-EXPERIMENTO%20COM%20IA-7652A5?style=for-the-badge](https://img.shields.io/badge/PROJETO-EXPERIMENTO%20COM%20IA-7652A5?style=for-the-badge)" alt="Experimento com IA"> \</p>
 
-\<p align="center">   \<strong>ДВОР\</strong> é um experimento independente de desenvolvimento de jogos 3D para navegador, combinando inteligência artificial, programação, narrativa ambiental e direção artística inspirada na arquitetura soviética e na estética Russian Doomer. \</p>
+\<p align="center">   \<b>ДВОР\</b> é um experimento independente de desenvolvimento de jogos 3D para navegador, combinando inteligência artificial, programação, narrativa ambiental e direção artística inspirada na arquitetura soviética e na estética Russian Doomer. \</p>
 
 > **Aviso:** o jogo está em desenvolvimento ativo. História, imagens de referência e funcionalidades planejadas podem não corresponder integralmente à versão jogável atual. As fotografias desta página são referências externas de atmosfera e arquitetura — não são capturas de tela do jogo.
 
@@ -127,7 +127,7 @@ O parquinho é um dos espaços centrais da narrativa. Equipamentos metálicos an
 ### Interiores e objetos de época
 
 \<p align="center">
-&#x20; \<img src="[https://upload.wikimedia.org/wikipedia/commons/0/04/Apartment_Interior_Moscow_1964.jpg](https://upload.wikimedia.org/wikipedia/commons/0/04/Apartment_Interior_Moscow_1964.jpg)" alt="Interior histórico de apartamento em Moscou, referência de mobiliário e objetos de época" width="85%">
+&#x20; \<img src="[https://upload.wikimedia.org/wikipedia/commons/0/04/Apartment_Interior_Moscow_1964.jpg](https://upload.wikimedia.org/wikipedia/commons/0/04/Apartment_Interior_Moscow_1964.jpg)" alt="Interior histórico de edifício em Moscou, referência de mobiliário e objetos de época" width="85%">
 \</p>
 
 Os apartamentos e a guarita devem transmitir a presença de pessoas que viveram ali. Móveis antigos, calendários, fotografias, rádios, papéis, utensílios domésticos e pequenos objetos pessoais ajudam a contar histórias sem depender de explicações diretas.
@@ -266,6 +266,8 @@ Em vez de utilizar a IA apenas para gerar pequenos trechos de código ou respond
 
 #### ChatGPT — OpenAI
 
+
+
 O ChatGPT participa do processo de desenvolvimento como ferramenta de assistência técnica e criativa. Entre as atividades em que é utilizado estão:
 
 - Desenvolvimento e aprimoramento de conceitos.
@@ -280,6 +282,8 @@ O ChatGPT participa do processo de desenvolvimento como ferramenta de assistênc
 - Direção criativa e organização do projeto.
 
 #### Claude — Anthropic
+
+
 
 Claude também participa do processo como assistente de programação e desenvolvimento. Seu uso envolve:
 
@@ -426,11 +430,7 @@ Para uma versão estática que não dependa de um bundler, uma alternativa é:
 python -m http.server 8000
 ```
 
-Depois, acesse:
-
-```text
-http://localhost:8000
-```
+Depois, acesse `http://localhost:8000`.
 
 **Observação:** a execução deve respeitar a estrutura real da versão do projeto. Não é garantido que o servidor Python seja suficiente caso a build dependa de ferramentas adicionais.
 
@@ -477,13 +477,13 @@ A licença geral do projeto e as licenças dos recursos de terceiros devem ser r
 
 As fotografias abaixo são utilizadas exclusivamente para ilustrar referências visuais e arquitetônicas. Elas não representam capturas do jogo.
 
-| Imagem                                                                                                                                                                           | Autor                 | Licença e fonte                                                 |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | --------------------------------------------------------------- |
-| [Edifícios residenciais soviéticos no inverno, Lovozero](https://commons.wikimedia.org/wiki/File\:Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter,_Lovozero.jpg) | Videnslandskaber      | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)   |
-| [Edifício residencial soviético em São Petersburgo](https://commons.wikimedia.org/wiki/File\:Soviet_apartment.jpg)                                                               | lafleur               | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)       |
-| [Escadaria residencial em Astrakhan](https://commons.wikimedia.org/wiki/File\:Russian_stairwell.JPG)                                                                             | Robert Broadie        | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| [Estrutura de parquinho soviético](https://commons.wikimedia.org/wiki/File\:Soviet_playground_Rocket.jpg)                                                                        | Cmapm                 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| [Interior histórico de apartamento em Moscou, 1964](https://commons.wikimedia.org/wiki/File\:Apartment_Interior_Moscow_1964.jpg)                                                 | Thomas Taylor Hammond | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Imagem                                                                                                                                                                           | Autor                 | Licença e fonte                                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------- |
+| [Edifícios residenciais soviéticos no inverno, Lovozero](https://commons.wikimedia.org/wiki/File\:Traditional_wooden_houses_and_Soviet_apartment_blocks_in_winter,_Lovozero.jpg) | Videnslandskaber      | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)                           |
+| [Edifício residencial soviético em São Petersburgo](https://commons.wikimedia.org/wiki/File\:Soviet_apartment.jpg)                                                               | lafleur               | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)                               |
+| [Escadaria residencial em Astrakhan](https://commons.wikimedia.org/wiki/File\:Russian_stairwell.JPG)                                                                             | Robert Broadie        | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)                         |
+| [Estrutura de parquinho soviético](https://commons.wikimedia.org/wiki/File\:Soviet_playground_Rocket.jpg)                                                                        | Cmapm                 | [CC BY-SA 3.0 e GFDL 1.2 ou posterior](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Interior histórico em Moscou, 1964](https://commons.wikimedia.org/wiki/File\:Apartment_Interior_Moscow_1964.jpg)                                                                | Thomas Taylor Hammond | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)                         |
 
 Para reutilizar essas imagens fora deste README, consulte as páginas originais e cumpra os termos de atribuição e compartilhamento aplicáveis a cada licença.
 
@@ -502,9 +502,9 @@ O jogador precisa sentir que está em um lugar que existia antes de sua chegada 
 ---
 
 \<p align="center">
-&#x20; \<em>Пять обходов. Одна ночь. Девочка, которая всё ещё ждёт.\</em>
+&#x20; \<i>Пять обходов. Одна ночь. Девочка, которая всё ещё ждёт.\</i>
 &#x20; \<br>\<br>
-&#x20; \<strong>Cinco rondas. Uma madrugada. Uma menina que continua esperando.\</strong>
+&#x20; \<b>Cinco rondas. Uma madrugada. Uma menina que continua esperando.\</b>
 \</p>
 
 \<p align="center">
