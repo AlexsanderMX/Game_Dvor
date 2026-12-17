@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#090d10">
-<title>ДВОР — Pátio | Turno da noite · V11.36</title>
-<meta name="description" content="ДВОР — Pátio, terror melancólico em um conjunto habitacional russo, versão 11.36.">
+<title>ДВОР — Pátio | Orientação e identificação · V11.42</title>
+<meta name="description" content="ДВОР — Pátio, terror melancólico em um conjunto habitacional russo, versão 11.42.">
 <style>
 :root{color-scheme:dark;--paper:#c7c1b2;--muted:#8e918b;--cold:#9fb2ba;--amber:#c59b61;--red:#ad5550}
 *{box-sizing:border-box}
@@ -62,7 +62,11 @@ h1{font-size:clamp(46px,10vw,82px);font-weight:400;letter-spacing:.22em;margin:2
 #credits a{color:#9daeb2;text-decoration:none;border-bottom:1px dotted #9daeb277}
 #objective{position:fixed;left:18px;top:42px;max-width:min(390px,64vw);padding:9px 12px;border-left:1px solid #a68f68;background:linear-gradient(90deg,#080d10c9,#080d1060);pointer-events:none;text-shadow:0 1px 4px #000;z-index:2}
 #objectiveTitle{font-size:10px;letter-spacing:.16em;color:#c5b99f;text-transform:uppercase;margin-bottom:5px}
-#objectiveText{font-size:11px;line-height:1.55;color:#aeb5b2}
+#objectiveText{font-size:11px;line-height:1.55;color:#d0c8b8}
+#objectivePlace,#objectiveTarget,#objectiveDistance{font:9px/1.5 "Courier New",monospace;letter-spacing:.055em;margin-top:4px;color:#a5aaa0}
+#objectivePlace{color:#c4ad7e;border-top:1px solid #b8a27b33;padding-top:5px;margin-top:7px}
+#objectiveTarget{color:#c4c8bb}
+#objectiveDistance{color:#d4c39e;font-weight:bold}
 #journalBtn{position:fixed;left:18px;bottom:calc(env(safe-area-inset-bottom) + 64px);width:42px;height:42px;border:1px solid #bdb39f66;background:#0b1014cc;color:#d7cfbb;font:inherit;z-index:4;display:none}
 #journalUI{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;padding:20px;background:#050809e8}
 #journalUI .journal{width:min(760px,96vw);max-height:min(82vh,760px);overflow:auto;background:#c9c1aa;color:#282a27;padding:clamp(20px,4vw,34px);box-shadow:0 18px 70px #000d;border:1px solid #ece2c9;position:relative}
@@ -114,10 +118,25 @@ h1{font-size:clamp(46px,10vw,82px);font-weight:400;letter-spacing:.22em;margin:2
 #mapUI .mapPanel{width:min(860px,96vw);max-height:92vh;overflow:auto;background:#c8c0a9;color:#30312c;border:1px solid #e4dac0;padding:clamp(14px,3vw,26px);box-shadow:0 24px 80px #000c;position:relative}
 .mapHead{display:flex;justify-content:space-between;align-items:start;gap:10px;border-bottom:1px solid #4b4b4033;padding-bottom:10px;margin-bottom:12px}
 .mapHead h2{font:17px "Courier New",monospace;letter-spacing:.18em;margin:0}.mapHead p{font:10px "Courier New",monospace;opacity:.62;margin:5px 0 0}
-#mapCanvas{width:100%;height:auto;display:block;background:#b9b39f;border:1px solid #6e6a5a;touch-action:pan-y}
+#mapCanvas{width:min(100%,58vh);height:auto;max-width:100%;display:block;margin:0 auto;background:#b9b39f;border:1px solid #6e6a5a;touch-action:pan-y}
 .mapLegend{display:flex;flex-wrap:wrap;gap:12px;font:10px "Courier New",monospace;color:#4d4c43;margin-top:10px}
 .mapLegend span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;background:#444e4b;border:1px solid #303631}
 .mapLegend .you:before{background:#9a433b;border-radius:50%}.mapLegend .target:before{background:#bc955c;border-radius:50%}.mapLegend .safe:before{background:#8b765a}
+#mapDetails{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;margin-top:12px}
+.mapDetailBlock{border:1px solid #625d4e66;background:#d0c8b1;padding:10px;min-width:0}
+.mapDetailBlock h3{font:10px "Courier New",monospace;letter-spacing:.13em;color:#48483f;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #625d4e55}
+#mapTaskList,#mapPlaceList{display:grid;gap:5px}
+.mapTaskRow,.mapPlaceRow{display:grid;grid-template-columns:27px 1fr auto;gap:7px;align-items:start;font:9px/1.45 "Courier New",monospace;color:#4e4d43;padding:5px 4px;border-bottom:1px dotted #69645255}
+.mapTaskRow:last-child,.mapPlaceRow:last-child{border-bottom:0}
+.mapTaskCode,.mapPlaceCode{font-weight:bold;color:#665b43}
+.mapTaskName{font-weight:bold;color:#383b34}
+.mapTaskArea,.mapPlaceMeta{font-size:8px;color:#69685b}
+.mapTaskState{font-size:8px;letter-spacing:.06em;color:#716d5b;text-align:right}
+.mapTaskRow.current{background:#b69b6730;border-left:2px solid #92744b;padding-left:6px}
+.mapTaskRow.current .mapTaskState{color:#77592f;font-weight:bold}
+.mapTaskRow.done{opacity:.55}
+.mapPlaceRow.currentPlace{background:#b69b6730;border-left:2px solid #92744b;padding-left:6px}
+@media(max-width:620px){#mapDetails{grid-template-columns:1fr}.mapTaskRow,.mapPlaceRow{font-size:9px}}
 .mapClose{background:transparent;border:1px solid #514d4066;color:#34342e;font:10px "Courier New",monospace;padding:7px 10px;cursor:pointer}
 #watchUI .watchPanel{width:min(410px,94vw);background:linear-gradient(145deg,#4b4d48,#1c2221);padding:22px;border:2px solid #7c796a;border-radius:18px;box-shadow:0 22px 90px #000d;text-align:center}
 .watchBrand{font:10px "Courier New",monospace;color:#b4ad96;letter-spacing:.22em;margin-bottom:17px}
@@ -186,14 +205,14 @@ h1{font-size:clamp(46px,10vw,82px);font-weight:400;letter-spacing:.22em;margin:2
 </head>
 <body>
 <canvas id="c"></canvas><div id="grade"></div><div id="scan"></div><div id="tracking"></div><div id="vignette"></div><canvas id="grain" width="480" height="270"></canvas>
-<div id="hud"><div class="hudline" id="clock">23:40</div><div class="hudline" id="rounds">RONDA 0/5</div><div id="objective"><div id="objectiveTitle">TURNO · BLOCO 17</div><div id="objectiveText">Aguardando o início do expediente.</div></div><div id="tape">PLAY ▶<br>SP 14.02.1994 23:40</div><div id="compassHUD" aria-label="Bússola"><div id="compassDial"><div id="compassRose"><span class="n">N</span><span class="e">E</span><span class="s">S</span><span class="w">O</span></div><div id="compassPointer"></div><div id="compassCenter"></div></div><span id="bearingReadout">180° S</span></div><div id="toolHints">K · MAPA<br>T · RELÓGIO<br>F1 · MANUAL<br>F6 · TERMINAL (GUARITA)</div><div id="prompt">[ E ] INTERAGIR</div><div id="assetstatus" aria-hidden="true"></div></div>
+<div id="hud"><div class="hudline" id="clock">23:40</div><div class="hudline" id="rounds">RONDA 0/5</div><div id="objective"><div id="objectiveTitle">TURNO · BLOCO 17</div><div id="objectiveText">Aguardando o início do expediente.</div><div id="objectivePlace"></div><div id="objectiveTarget"></div><div id="objectiveDistance"></div></div><div id="tape">PLAY ▶<br>SP 14.02.1994 23:40</div><div id="compassHUD" aria-label="Bússola"><div id="compassDial"><div id="compassRose"><span class="n">N</span><span class="e">E</span><span class="s">S</span><span class="w">O</span></div><div id="compassPointer"></div><div id="compassCenter"></div></div><span id="bearingReadout">180° S</span></div><div id="toolHints">K · MAPA<br>T · RELÓGIO<br>F1 · MANUAL<br>F6 · TERMINAL (GUARITA)</div><div id="prompt">[ E ] INTERAGIR</div><div id="assetstatus" aria-hidden="true"></div></div>
 <button id="journalBtn" aria-label="Abrir livro de ocorrências">J</button>
 <div id="journalUI"><div class="journal"><div class="journalHead"><div><h2>LIVRO DO VIGIA</h2><span>BLOCO 17 · REGISTRO 014 · 14.02.1994</span></div><button id="journalClose">FECHAR [J]</button></div><div class="journalColumns"><section class="journalSection"><h3>OCORRÊNCIAS REGISTRADAS</h3><ol id="journalEntries"><li>Nenhuma ocorrência registrada.</li></ol></section><section class="journalSection"><h3>CHAVES E PERTENCES</h3><div id="inventoryList">Lanterna
 Molho de chaves
 Livro de ocorrências</div><h3>ANDAMENTO DO TURNO</h3><div id="journalStatus">Cinco rondas pendentes.</div></section></div></div></div>
 
 <div id="computerUI" role="dialog" aria-modal="true" aria-label="Computador da guarita"><div class="pcDesk"><div class="pcBrand"><span>ELETRÔNICA · BLOCO 17</span><span>SISTEMA DE REGISTRO · 1994</span></div><div class="crtBezel"><div class="crtScreen"><div class="crtHeader"><span>BLOCO 17 / TERMINAL 01</span><span id="pcClock">23:40</span></div><div id="pcContent"></div><div class="crtFooter"><span id="pcStatus" class="crtStatus">PRONTO</span><span>ESC · SAIR</span></div></div></div><div class="pcPower"></div></div></div>
-<div id="mapUI" role="dialog" aria-modal="true" aria-label="Mapa do Bloco 17"><div class="mapPanel"><div class="mapHead"><div><h2>PLANTA · BLOCO 17</h2><p>ZARECHENSK · MAPA DO CONJUNTO RESIDENCIAL · 1994</p></div><button class="mapClose" id="mapClose">FECHAR [K]</button></div><canvas id="mapCanvas" width="720" height="720"></canvas><div class="mapLegend"><span>EDIFÍCIOS</span><span class="safe">GUARITA</span><span class="target">PRÓXIMA TAREFA</span><span class="you">SUA POSIÇÃO</span></div></div></div>
+<div id="mapUI" role="dialog" aria-modal="true" aria-label="Mapa do Bloco 17"><div class="mapPanel"><div class="mapHead"><div><h2>PLANTA · BLOCO 17</h2><p>ZARECHENSK · MAPA DO CONJUNTO RESIDENCIAL · 1994</p></div><button class="mapClose" id="mapClose">FECHAR [K]</button></div><canvas id="mapCanvas" width="720" height="720"></canvas><div class="mapLegend"><span>EDIFÍCIOS</span><span class="safe">LOCAIS IDENTIFICADOS</span><span class="target">OBJETIVO ATUAL</span><span class="you">SUA POSIÇÃO</span></div><div id="mapDetails"><section class="mapDetailBlock"><h3>SEQUÊNCIA DA RONDA</h3><div id="mapTaskList"></div></section><section class="mapDetailBlock"><h3>IDENTIFICAÇÃO DOS LOCAIS</h3><div id="mapPlaceList"></div></section></div></div></div>
 <div id="watchUI" role="dialog" aria-modal="true" aria-label="Relógio de pulso"><div class="watchPanel"><div class="watchBrand">VOSTOK · 17 RUBIS · FABRICADO NA URSS</div><div class="watchFace"><span class="watchMark">12</span><div class="watchHands hour" id="watchHour"></div><div class="watchHands" id="watchMinute"></div><div class="watchHands second" id="watchSecond"></div><div class="watchCenter"></div></div><div id="watchDigital">23:40</div><div id="watchMeta">14 DE FEVEREIRO DE 1994 · TURNO NOTURNO</div><button class="mapClose" id="watchClose" style="margin-top:16px;color:#c8c0a9;border-color:#c8c0a955">GUARDAR RELÓGIO [T]</button></div></div>
 <div id="interfaceToast" role="status"></div>
 <div id="pauseUI" class="overlayUI" role="dialog" aria-modal="true" aria-label="Menu de pausa">
@@ -327,7 +346,7 @@ ESC · pausar</div><p class="panelText">Os atalhos principais são fixos nesta v
 
 <button id="act" aria-label="Interagir">E</button><button id="flash" aria-label="Lanterna">◉</button>
 <div id="menu"><div class="sheet">
-  <div class="kicker">ADMINISTRAÇÃO HABITACIONAL · REGISTRO 014 · V11.36</div>
+  <div class="kicker">ADMINISTRAÇÃO HABITACIONAL · REGISTRO 014 · V11.42</div>
   <h1>ДВОР</h1><div class="subtitle">PÁTIO / TURNO DA NOITE</div>
   <div class="rule"></div>
   <p>14 de fevereiro de 1994, 23h40. Você assume o turno noturno do Bloco 17, em Zarechensk. O antigo vigia, Mikhail Petrov, deixou um caderno junto ao livro de ocorrências. A escala parece comum: cinco rondas, inspeções e um relatório às seis. Mas há uma instrução escrita à mão que não aparece em nenhum regulamento: não registre como “mudança” aquilo que você não viu partir. O computador da guarita guarda os documentos encontrados; aproxime-se e pressione E, ou use F6 dentro da guarita.</p>
@@ -385,7 +404,7 @@ window.__DVOR_BOOT_ERROR__=null;
    'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
    'https://unpkg.com/three@0.128.0/build/three.min.js'
   ],()=>!!window.THREE,'Three.js r128');
-  if(!threeOK){setBootError('Não foi possível carregar o Three.js em nenhum dos três servidores. Verifique a conexão, DNS ou bloqueadores de conteúdo. Execute INICIAR_DVOR_V11_36.sh e tente novamente.');return}
+  if(!threeOK){setBootError('Não foi possível carregar o Three.js em nenhum dos três servidores. Verifique a conexão, DNS ou bloqueadores de conteúdo. Execute INICIAR_DVOR_V11_42.sh e tente novamente.');return}
   if(!window.THREE.GLTFLoader){
    setBootProgress('CARREGANDO MODELOS EXTERNOS · OPCIONAL…');
    await loadFirstAvailable([
@@ -396,10 +415,10 @@ window.__DVOR_BOOT_ERROR__=null;
   try{
 (()=>{'use strict';
 const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const SETTINGS_KEY='dvor.block17.settings.v2',LEGACY_SETTINGS_KEY='dvor.block17.settings.v1';
-const DEFAULT_SETTINGS={version:2,controls:{mouseX:1,mouseY:1,invertY:false,fov:70,turnSpeed:1},audio:{master:.52,music:1,musicMuted:false,effects:1,ambience:1,spatial:.9,signals:.9,ui:.9,muted:false},graphics:{preset:'low',shadows:'low',distance:55,renderScale:.55,textureQuality:'low',fog:true,vhs:.85,effects:'low'},interface:{scale:1,hud:true,compass:true,clock:true},accessibility:{reduceShake:false,reduceVHS:false,largeText:false}};
+const SETTINGS_KEY='dvor.block17.settings.v3',LEGACY_SETTINGS_KEY='dvor.block17.settings.v2',OLDER_SETTINGS_KEY='dvor.block17.settings.v1';
+const DEFAULT_SETTINGS={version:3,controls:{mouseX:1,mouseY:1,invertY:false,fov:70,turnSpeed:1},audio:{master:.88,music:1,musicMuted:false,effects:1,ambience:1,spatial:1,signals:1,ui:.95,muted:false},graphics:{preset:'low',shadows:'low',distance:55,renderScale:.55,textureQuality:'low',fog:true,vhs:.85,effects:'low'},interface:{scale:1,hud:true,compass:true,clock:true},accessibility:{reduceShake:false,reduceVHS:false,largeText:false}};
 function normalizeSettings(raw){const d=JSON.parse(JSON.stringify(DEFAULT_SETTINGS));if(!raw||typeof raw!=='object')return d;for(const group of Object.keys(d)){if(raw[group]&&typeof raw[group]==='object')for(const k of Object.keys(d[group])){const v=raw[group][k];if(typeof d[group][k]==='boolean')d[group][k]=!!v;else if(typeof d[group][k]==='number'&&Number.isFinite(Number(v)))d[group][k]=Number(v);else if(typeof d[group][k]==='string'&&typeof v==='string')d[group][k]=v}}d.controls.mouseX=clamp(d.controls.mouseX,.4,3);d.controls.mouseY=clamp(d.controls.mouseY,.4,3);d.controls.fov=clamp(d.controls.fov,58,92);d.controls.turnSpeed=clamp(d.controls.turnSpeed,.5,2.2);for(const k of ['master','music','effects','ambience','spatial','signals','ui'])d.audio[k]=clamp(d.audio[k],0,1);if(raw.audio&&raw.audio.signals==null&&raw.audio.voices!=null)d.audio.signals=clamp(Number(raw.audio.voices)||0,0,1);d.graphics.renderScale=clamp(d.graphics.renderScale,.5,1);d.graphics.distance=clamp(d.graphics.distance,55,120);d.graphics.vhs=clamp(d.graphics.vhs,0,1);d.interface.scale=clamp(d.interface.scale,.8,1.25);if(!['low','medium','high','custom'].includes(d.graphics.preset))d.graphics.preset='custom';if(!['off','low','medium','high'].includes(d.graphics.shadows))d.graphics.shadows='medium';return d}
-function readSettings(){try{const storage=window.localStorage,raw=storage.getItem(SETTINGS_KEY);if(raw)return normalizeSettings(JSON.parse(raw));const legacy=storage.getItem(LEGACY_SETTINGS_KEY);if(legacy){const migrated=normalizeSettings(JSON.parse(legacy)),g=migrated.graphics;const stockMedium=g.preset==='medium'&&g.shadows==='medium'&&g.distance===85&&Math.abs(g.renderScale-.8)<.001&&g.textureQuality==='medium'&&g.effects==='medium'&&g.fog===true&&Math.abs(g.vhs-.85)<.001;if(stockMedium){g.preset='low';g.shadows='low';g.distance=55;g.renderScale=.55;g.textureQuality='low';g.effects='low';}migrated.version=2;storage.setItem(SETTINGS_KEY,JSON.stringify(migrated));return migrated;}return normalizeSettings(null)}catch(err){console.warn('[ДВОР] Preferências locais indisponíveis; usando perfil econômico nesta sessão.',err);return normalizeSettings(null)}}
+function readSettings(){try{const storage=window.localStorage,raw=storage.getItem(SETTINGS_KEY);if(raw)return normalizeSettings(JSON.parse(raw));const legacyRaw=storage.getItem(LEGACY_SETTINGS_KEY)||storage.getItem(OLDER_SETTINGS_KEY);if(legacyRaw){const legacyData=JSON.parse(legacyRaw),migrated=normalizeSettings(legacyData),g=migrated.graphics;if(Number(legacyData.audio?.master??.52)<=.56)migrated.audio.master=.88;const stockMedium=g.preset==='medium'&&g.shadows==='medium'&&g.distance===85&&Math.abs(g.renderScale-.8)<.001&&g.textureQuality==='medium'&&g.effects==='medium'&&g.fog===true&&Math.abs(g.vhs-.85)<.001;if(stockMedium){g.preset='low';g.shadows='low';g.distance=55;g.renderScale=.55;g.textureQuality='low';g.effects='low';}migrated.version=3;storage.setItem(SETTINGS_KEY,JSON.stringify(migrated));return migrated;}return normalizeSettings(null)}catch(err){console.warn('[ДВОР] Preferências locais indisponíveis; usando perfil econômico nesta sessão.',err);return normalizeSettings(null)}}
 let settings=readSettings(),settingsDirty=false,settingsOrigin='menu',debugVisible=false;
 function persistSettings(){try{window.localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));settingsDirty=false;if($('settingsStatus'))$('settingsStatus').textContent='CONFIGURAÇÕES GUARDADAS NESTE NAVEGADOR.';return true}catch(err){if($('settingsStatus'))$('settingsStatus').textContent='PREFERÊNCIAS ATIVAS NESTA SESSÃO; ARMAZENAMENTO BLOQUEADO.';return false}}
 const canvas=$('c');
@@ -410,7 +429,9 @@ const scene=new THREE.Scene(),FOG=0x0d1217;scene.background=new THREE.Color(FOG)
 const camera=new THREE.PerspectiveCamera(settings.controls.fov,innerWidth/innerHeight,.1,settings.graphics.distance);camera.rotation.order='YXZ';scene.add(camera);
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);
 scene.add(new THREE.HemisphereLight(0x4a5a70,0x15191d,.4));
-const moon=new THREE.DirectionalLight(0x7088aa,.34);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);Object.assign(moon.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:90});moon.shadow.bias=-.0008;moon.shadow.normalBias=.06;scene.add(moon,moon.target);
+const moon=new THREE.DirectionalLight(0x7088aa,.34);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);Object.assign(moon.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:90});moon.shadow.bias=-.0008;moon.shadow.normalBias=.06;
+// Em modo sem sombras dinâmicas, a direção da luz é constante: manter vetor fixo evita marcar transforms como dirty a cada frame.
+moon.position.set(25,35,-20);moon.target.position.set(0,0,0);scene.add(moon,moon.target);
 // Concreto procedural local: textura de reboco envelhecido funciona offline e não depende do Poly Haven.
 function makeAgedConcreteTexture(){
  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;const ctx=canvas.getContext('2d');
@@ -429,16 +450,15 @@ const wallpaper=Mat(0x5c5c53,{roughness:1}),woodOld=Mat(0x403a31,{roughness:.96}
 // Material compartilhado para molduras do vestíbulo. Não depende do escopo da porta do apartamento 47.
 const decorFrameEdge=Mat(0x282f2d,{roughness:.94});
 // Placas esmaltadas soviéticas: mesma paleta, filete duplo e fixadores em toda a sinalização.
-function enamelPlaqueTexture(text,width=512,height=128){
- const c=document.createElement('canvas');c.width=width;c.height=height;const q=c.getContext('2d');
- q.fillStyle='#28332f';q.fillRect(0,0,width,height);
- q.fillStyle='rgba(255,255,255,.035)';for(let y=0;y<height;y+=5)q.fillRect(0,y,width,1);
- q.strokeStyle='#a99d7d';q.lineWidth=Math.max(2,Math.round(height*.035));q.strokeRect(5,5,width-10,height-10);
- q.strokeStyle='rgba(205,193,158,.52)';q.lineWidth=1.5;q.strokeRect(12,12,width-24,height-24);
- const r=Math.max(3,height*.045);for(const [x,y] of [[18,18],[width-18,18],[18,height-18],[width-18,height-18]]){q.fillStyle='#b6aa8b';q.beginPath();q.arc(x,y,r,0,Math.PI*2);q.fill();q.fillStyle='#48514a';q.beginPath();q.arc(x,y,r*.35,0,Math.PI*2);q.fill()}
- const label=String(text||'').toLocaleUpperCase('ru-RU');let fs=Math.floor(height*.42);q.font=`600 ${fs}px monospace`;while(q.measureText(label).width>width*.78&&fs>12){fs-=2;q.font=`600 ${fs}px monospace`}
- q.fillStyle='#ddd1b2';q.textAlign='center';q.textBaseline='middle';q.fillText(label,width/2,height/2+1);
- const tex=new THREE.CanvasTexture(c);tex.needsUpdate=true;return tex;
+function roomPlaqueTexture(title,subtitle='BLOCO 17'){
+ const c=document.createElement('canvas');c.width=512;c.height=160;const q=c.getContext('2d');
+ q.fillStyle='#29332f';q.fillRect(0,0,512,160);q.fillStyle='rgba(255,255,255,.035)';for(let y=0;y<160;y+=6)q.fillRect(0,y,512,1);
+ q.strokeStyle='#aa9b79';q.lineWidth=5;q.strokeRect(5,5,502,150);q.strokeStyle='rgba(210,196,160,.48)';q.lineWidth=1.5;q.strokeRect(13,13,486,134);
+ const fit=(text,max,font)=>{let size=font;q.font=`bold ${size}px monospace`;while(q.measureText(text).width>max&&size>13){size-=1;q.font=`bold ${size}px monospace`}return size};
+ const a=String(title||'').toLocaleUpperCase('pt-BR'),b=String(subtitle||'').toLocaleUpperCase('ru-RU');
+ q.textAlign='center';q.textBaseline='middle';q.fillStyle='#e1d4b3';q.font=`bold ${fit(a,450,43)}px monospace`;q.fillText(a,256,62);
+ q.fillStyle='#b9b39d';q.font=`bold ${fit(b,440,22)}px monospace`;q.fillText(b,256,116);
+ const tex=new THREE.CanvasTexture(c);if(THREE.sRGBEncoding!==undefined)tex.encoding=THREE.sRGBEncoding;tex.needsUpdate=true;return tex;
 }
 const AABB=[],OBB=[],CIRC=[],lamps=[],flickers=[];
 let block3EntryDoor=null,block3DoorOpen=true,block3DoorHingeX=0,block3DoorHingeZ=0,block3DoorWidth=1.40,block3DoorOpenAngle=1.18;
@@ -574,11 +594,9 @@ function addEntrance(facadeGroup,x,title,num,openable=false){
   const paperMats=[Mat(0xb6ad97),Mat(0x9e9b89),Mat(0xc1b89f)];
   for(let i=0;i<9;i++){const r=i%4,c=Math.floor(i/4)%2,sx=mx-.23+c*.46,sy=my+.37-r*.24;const env=groupBox(g,.25,.014,.16,paperMats[i%3],sx+(Math.random()-.5)*.04,sy+.10+(i%3)*.018,.405+(i%2)*.018);env.rotation.z=(Math.random()-.5)*.25;if(i<5){const stamp=groupBox(g,.045,.006,.032,Mat(0x8f4840),env.position.x+.07,env.position.y+.011,env.position.z);stamp.rotation.z=env.rotation.z;}}
   for(let i=0;i<4;i++){const env=groupBox(g,.22,.012,.14,paperMats[i%3],mx+.56+(Math.random()-.5)*.24,.006+i*.001,.60+(Math.random()-.5)*.3);env.rotation.y=(Math.random()-.5)*.7;env.rotation.z=(Math.random()-.5)*.25;}
-  const am=new THREE.Mesh(new THREE.PlaneGeometry(.42,.19),new THREE.MeshBasicMaterial({map:enamelPlaqueTexture('14')}));am.position.set(mx,1.97,.40);g.add(am);
+  const am=new THREE.Mesh(new THREE.PlaneGeometry(.68,.20),new THREE.MeshBasicMaterial({map:roomPlaqueTexture('APTO. 14','CORREIO · ПОЧТА')}));am.position.set(mx,1.97,.40);g.add(am);
   const dateStamp=document.createElement('canvas');dateStamp.width=256;dateStamp.height=96;const dsc=dateStamp.getContext('2d');dsc.fillStyle='#bcb29a';dsc.fillRect(0,0,256,96);dsc.strokeStyle='#704d45';dsc.lineWidth=5;dsc.strokeRect(6,6,244,84);dsc.fillStyle='#383b35';dsc.font='bold 29px monospace';dsc.textAlign='center';dsc.fillText('14.02.1994',128,60);const dateFace=new THREE.Mesh(new THREE.PlaneGeometry(.27,.10),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(dateStamp)}));dateFace.position.set(mx-.13,1.79,.415);g.add(dateFace);
  }
- const signText=title==='ПОДЪЕЗД'?`ПОДЪЕЗД ${num}`:`${title} ${num}`;
- const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.26,.30),new THREE.MeshBasicMaterial({map:enamelPlaqueTexture(signText)}));sign.position.set(0,2.31,.235);g.add(sign);
  groupBox(g,.46,.12,.2,metal,-1.35,2.2,.40);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.10,10,8),new THREE.MeshBasicMaterial({color:0xf2c274}));bulb.position.set(-1.35,2.08,.43);g.add(bulb);const l=new THREE.PointLight(0xf0b866,.14,3.8,1.9);l.position.set(-1.35,1.95,.65);g.add(l);flickers.push(l);
  // Soleira quebrada e um degrau de concreto.
  groupBox(g,2.3,.20,.78,concreteDark,0,.10,openable?.40:.60);registerGrounded('Entrada '+title,g,0,.025);return g;
@@ -627,8 +645,8 @@ function addApartment47Door(facadeGroup,x){
  groupBox(pivot,.12,.24,.025,lock,1.27,1.13,.061);
  const knob=new THREE.Mesh(new THREE.SphereGeometry(.045,12,10),Mat(0x9b8c68,{metalness:.72,roughness:.34}));knob.position.set(1.30,1.13,.105);pivot.add(knob);
  // Número 47 pequeno, esmaltado e fixado ao lado da porta — sem letreiro de apartamento gigante.
- groupBox(g,.34,.15,.045,frameEdge,1.10,2.08,.105);
- const number=new THREE.Mesh(new THREE.PlaneGeometry(.32,.15),new THREE.MeshBasicMaterial({map:enamelPlaqueTexture('47')}));number.position.set(1.10,2.08,.132);g.add(number);
+ groupBox(g,.76,.25,.045,frameEdge,1.10,2.08,.105);
+ const number=new THREE.Mesh(new THREE.PlaneGeometry(.70,.20),new THREE.MeshBasicMaterial({map:roomPlaqueTexture('APARTAMENTO 47','FAMÍLIA SOKOLOVA')}));number.position.set(1.10,2.08,.132);g.add(number);
  // Soleira baixa alinhada ao piso e à espessura da parede.
  groupBox(g,1.92,.08,.26,concreteDark,0,.04,.13);
  registerGrounded('Porta do apartamento 47 integrada à fachada',g,0,.025);
@@ -778,9 +796,6 @@ entryHall.name='DVOR_VESTIBULO_ARQUIVO_FECHADO_V11_24';
 groupBox(entryHall,11.90,.12,.12,hallTrim,5.95,.06,-2.22);
 groupBox(entryHall,11.90,.12,.12,hallTrim,5.95,.06,2.22);
 for(const x of [1.0,5.7,10.3]){groupBox(entryHall,.48,.055,.72,hallIron,x,2.61,0);const bulb=new THREE.Mesh(new THREE.BoxGeometry(.30,.035,.45),new THREE.MeshBasicMaterial({color:0xb09b73}));bulb.position.set(x,2.56,0);entryHall.add(bulb)}
-// Placa do bloco aparafusada à parede lateral do vestíbulo.
-const hallSignBack=groupBox(entryHall,.62,.155,.055,hallIron,1.05,2.38,-2.10);registerWallMount('Placa esmaltada do Bloco 3',hallSignBack,{x:1.05,z:-2.13},{x:0,z:1});
-const hallSign=new THREE.Mesh(new THREE.PlaneGeometry(.58,.125),new THREE.MeshBasicMaterial({map:enamelPlaqueTexture('ПОДЪЕЗД 3')}));hallSign.position.set(1.05,2.38,-2.038);entryHall.add(hallSign);
 // Brinquedo de madeira no piso do vestíbulo, sem depender de um patamar inexistente.
 const stairToy=new THREE.Group(),toyWood=hallWood,toyPaint=Mat(0x7d5245,{roughness:1});
 groupBox(stairToy,.38,.12,.16,toyWood,0,.09,0);groupBox(stairToy,.14,.22,.14,toyWood,-.10,.24,0);groupBox(stairToy,.18,.09,.14,toyPaint,.04,.18,0);
@@ -951,7 +966,7 @@ const radioDial=new THREE.Mesh(new THREE.PlaneGeometry(.13,.045),new THREE.MeshB
 const radioKnob=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.025,12),metal);radioKnob.rotation.x=Math.PI/2;radioKnob.position.set(.145,-.035,.15);aptRadio.add(radioKnob);
 aptRadio.position.set(-12.52,1.185,42.40);aptInterior.add(aptRadio);registerGrounded('Rádio sobre a escrivaninha',aptRadio,1.09,.012);
 // Caderno de desenhos sobre a mesa e lápis caído no piso.
-const drawingBook=new THREE.Group();groupBox(drawingBook,.46,.035,.34,Mat(0x6a4d3b),0,0,0);groupBox(drawingBook,.42,.008,.30,Mat(0xc0b59c),0,.022,.008);drawingBook.position.set(-13.42,1.1075,42.45);drawingBook.rotation.y=-.18;aptInterior.add(drawingBook);registerGrounded('Caderno sobre a escrivaninha',drawingBook,1.09,.012);
+const drawingBook=new THREE.Group(),drawingCover=Mat(0x6a4d3b,{roughness:1});groupBox(drawingBook,.48,.05,.355,drawingCover,0,0,0);groupBox(drawingBook,.445,.012,.32,Mat(0xc0b59c),0,.027,0);groupBox(drawingBook,.035,.053,.36,Mat(0x433328),-.205,.002,0);for(const z of [-.15,.15])groupBox(drawingBook,.42,.003,.007,Mat(0xe0d4b9),0,.035,z);const childBookLabel=new THREE.Mesh(new THREE.PlaneGeometry(.30,.13),new THREE.MeshBasicMaterial({map:roomPlaqueTexture('CADERNO ESCOLAR','A. M. SOKOLOVA · 1981'),side:THREE.DoubleSide}));childBookLabel.rotation.x=-Math.PI/2;childBookLabel.position.set(0,.034,0);drawingBook.add(childBookLabel);drawingBook.position.set(-13.42,1.1075,42.45);drawingBook.rotation.y=-.18;aptInterior.add(drawingBook);registerGrounded('Caderno escolar identificado na escrivaninha',drawingBook,1.09,.012);
 const pencil=cylinder(.018,.018,.42,Mat(0x6c5540),-14.1,.118,42.0,6);pencil.rotation.z=Math.PI/2;registerGrounded('Lápis no piso do quarto',pencil,.10,.012);
 // Brinquedo de madeira e bloco de construção debaixo da cama.
 const toyTrain=new THREE.Group();groupBox(toyTrain,.52,.18,.20,toyRed,0,.12,0);for(const x of [-.17,.17]){const wheel=cylinder(.055,.055,.05,black,x,.045,.12,8);wheel.rotation.x=Math.PI/2;toyTrain.add(wheel)}groupBox(toyTrain,.18,.15,.16,woodOld,0,.27,0);toyTrain.position.set(-17.1,.11,41.5);aptInterior.add(toyTrain);registerGrounded('Trem de brinquedo',toyTrain,.10,.015);
@@ -990,7 +1005,6 @@ function wallServiceCabinet(x,z,rotation,label){
  const pipe=cylinder(.035,.035,.99,conduitMat,-.23,.495,.16,8);g.add(pipe);
  for(const y of [.22,.72])groupBox(g,.11,.045,.09,metal,-.23,y,.16);
  groupBox(g,.18,.08,.13,concreteDark,-.23,.045,.16);
- const sign=new THREE.Mesh(new THREE.PlaneGeometry(.50,.14),new THREE.MeshBasicMaterial({map:enamelPlaqueTexture(label)}));sign.position.set(0,1.50,.348);g.add(sign);
  g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
  const normal={x:Math.sin(rotation),z:Math.cos(rotation)};registerWallMount('Caixa elétrica '+label,g,{x,z},normal);
  return g;
@@ -1033,23 +1047,34 @@ groupBox(booth,3.78,.18,3.96,concreteDark,0,2.86,0);
 // V10 legado removido: a antiga placa 1.26×1.0 m atravessava a parede e projetava-se para fora.
 groupBox(booth,2.62,.12,.62,wood,0,1.02,.88);groupBox(booth,.10,.95,.12,metal,-1.08,.50,.88);groupBox(booth,.10,.95,.12,metal,1.08,.50,.88);
 // Livro, telefone e porta-chaves do vigia no balcão, todos acessíveis pelo interior.
-const guardBook=new THREE.Group();groupBox(guardBook,.48,.055,.36,Mat(0x514438),0,0,0);groupBox(guardBook,.22,.012,.34,Mat(0xb9ad91),-.13,.034,0);groupBox(guardBook,.22,.012,.34,Mat(0xc5b99b),.13,.034,0);
-const logPageCanvas=document.createElement('canvas');logPageCanvas.width=512;logPageCanvas.height=384;const lpc=logPageCanvas.getContext('2d');lpc.fillStyle='#c8bea5';lpc.fillRect(0,0,512,384);lpc.fillStyle='#373a33';lpc.font='bold 22px serif';lpc.fillText('LIVRO DO VIGIA',25,40);lpc.font='17px serif';lpc.fillText('БЛОК 17 · 14.02.1994',25,73);lpc.strokeStyle='#817866';lpc.lineWidth=1;for(let y=112;y<350;y+=34){lpc.beginPath();lpc.moveTo(24,y);lpc.lineTo(488,y);lpc.stroke()}lpc.fillStyle='#3c4543';lpc.font='italic 20px serif';lpc.fillText('Не оставлять детей',28,145);lpc.fillText('во дворе после 22:00.',28,179);
-const logPageTexture=new THREE.CanvasTexture(logPageCanvas);const logPage=new THREE.Mesh(new THREE.PlaneGeometry(.42,.30),new THREE.MeshBasicMaterial({map:logPageTexture,side:THREE.DoubleSide}));logPage.rotation.x=-Math.PI/2;logPage.position.set(0,.029,0);guardBook.add(logPage);
+const guardBook=new THREE.Group();
+// Livro de ocorrências aberto: capa grossa, bloco de páginas, lombada e cantos gastos.
+groupBox(guardBook,.60,.065,.43,Mat(0x514438),0,0,0);
+groupBox(guardBook,.275,.018,.375,Mat(0xb9ad91),-.145,.039,0);groupBox(guardBook,.275,.018,.375,Mat(0xc5b99b),.145,.039,0);
+groupBox(guardBook,.025,.022,.39,Mat(0x42372c),0,.046,0);
+for(const sx of [-.275,.275])groupBox(guardBook,.018,.025,.39,Mat(0x95866a),sx,.034,0);
+for(const sx of [-.275,.275])for(const sz of [-.185,.185]){const corner=groupBox(guardBook,.045,.012,.045,Mat(0x82704f),sx,.051,sz);corner.rotation.y=.12;}
+const logRibbon=groupBox(guardBook,.035,.012,.20,Mat(0x754139),.24,.052,.08);logRibbon.rotation.z=-.08;
+const logPageCanvas=document.createElement('canvas');logPageCanvas.width=512;logPageCanvas.height=384;const lpc=logPageCanvas.getContext('2d');lpc.fillStyle='#c8bea5';lpc.fillRect(0,0,512,384);lpc.fillStyle='#373a33';lpc.font='bold 21px monospace';lpc.fillText('LIVRO DE OCORRÊNCIAS',25,40);lpc.font='16px serif';lpc.fillText('BLOCO 17 · REGISTRO DE TURNO · 14.02.1994',25,73);lpc.strokeStyle='#817866';lpc.lineWidth=1;for(let y=112;y<350;y+=34){lpc.beginPath();lpc.moveTo(24,y);lpc.lineTo(488,y);lpc.stroke()}lpc.fillStyle='#3c4543';lpc.font='italic 20px serif';lpc.fillText('Не оставлять детей',28,145);lpc.fillText('во дворе после 22:00.',28,179);
+const logPageTexture=new THREE.CanvasTexture(logPageCanvas);const logPage=new THREE.Mesh(new THREE.PlaneGeometry(.55,.365),new THREE.MeshBasicMaterial({map:logPageTexture,side:THREE.DoubleSide}));logPage.rotation.x=-Math.PI/2;logPage.position.set(0,.052,0);guardBook.add(logPage);
 guardBook.position.set(-.28,1.1075,.88);booth.add(guardBook);registerGrounded('Livro no balcão da guarita',guardBook,1.08,.012);
 // Lista de tarefas plastificada sobre uma prancheta, apoiada no balcão junto ao livro.
 const taskClipboard=new THREE.Group();groupBox(taskClipboard,.42,.025,.31,woodOld,0,0,0);groupBox(taskClipboard,.36,.008,.25,Mat(0xc4b99d),0,.017,0);groupBox(taskClipboard,.09,.022,.035,metal,0,.028,-.13);
-const taskPaperCanvas=document.createElement('canvas');taskPaperCanvas.width=256;taskPaperCanvas.height=192;const tpc=taskPaperCanvas.getContext('2d');tpc.fillStyle='#c7bda3';tpc.fillRect(0,0,256,192);tpc.fillStyle='#303630';tpc.font='bold 20px monospace';tpc.fillText('НОЧНОЙ ОБХОД',14,28);tpc.font='15px monospace';['01 · ВОРОТА','02 · ПОЧТА','03 · СВЕТ','04 · ПОДЪЕЗД','05 · АРХИВ'].forEach((line,i)=>tpc.fillText(line,18,60+i*24));const taskPaper=new THREE.Mesh(new THREE.PlaneGeometry(.35,.255),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(taskPaperCanvas)}));taskPaper.rotation.x=-Math.PI/2;taskPaper.position.y=.013;taskClipboard.add(taskPaper);taskClipboard.rotation.y=.12;taskClipboard.position.set(-.88,1.0925,.87);booth.add(taskClipboard);registerGrounded('Prancheta de tarefas no balcão',taskClipboard,1.08,.012);
+const taskPaperCanvas=document.createElement('canvas');taskPaperCanvas.width=256;taskPaperCanvas.height=192;const tpc=taskPaperCanvas.getContext('2d');tpc.fillStyle='#c7bda3';tpc.fillRect(0,0,256,192);tpc.fillStyle='#303630';tpc.font='bold 20px monospace';tpc.fillText('ROTEIRO DE RONDA',14,28);tpc.font='15px monospace';['01 · PORTÃO NORTE','02 · CORREIO','03 · ENERGIA','04 · ENTRADA 3','05 · ARQUIVO'].forEach((line,i)=>tpc.fillText(line,18,60+i*24));const taskPaper=new THREE.Mesh(new THREE.PlaneGeometry(.35,.255),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(taskPaperCanvas)}));taskPaper.rotation.x=-Math.PI/2;taskPaper.position.y=.013;taskClipboard.add(taskPaper);taskClipboard.rotation.y=.12;taskClipboard.position.set(-.88,1.0925,.87);booth.add(taskClipboard);registerGrounded('Prancheta de tarefas no balcão',taskClipboard,1.08,.012);
 
 // Caderno de Mikhail Petrov: agora repousa sobre uma área livre da mesa do terminal,
 // sem prateleira lateral suspensa nem suportes que invadam a circulação.
 const mikhailNotebook=new THREE.Group(),notebookCover=Mat(0x393c36,{roughness:1});
-groupBox(mikhailNotebook,.22,.05,.15,notebookCover,0,0,0);
-groupBox(mikhailNotebook,.19,.008,.13,Mat(0xb5aa90),0,.029,0);
-groupBox(mikhailNotebook,.018,.009,.145,rust,.09,.034,0);
-const mikhailLabel=document.createElement('canvas');mikhailLabel.width=192;mikhailLabel.height=72;const mlc=mikhailLabel.getContext('2d');mlc.fillStyle='#b6aa8e';mlc.fillRect(0,0,192,72);mlc.fillStyle='#333831';mlc.font='bold 18px monospace';mlc.fillText('М. ПЕТРОВ',12,30);mlc.font='14px monospace';mlc.fillText('ЗАПИСИ · 1981',12,54);
-const mikhailTag=new THREE.Mesh(new THREE.PlaneGeometry(.17,.055),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(mikhailLabel),side:THREE.DoubleSide}));mikhailTag.rotation.x=-Math.PI/2;mikhailTag.position.y=.034;mikhailNotebook.add(mikhailTag);
-mikhailNotebook.position.set(1.45,.8975,-.07);booth.add(mikhailNotebook);registerGrounded('Caderno de Mikhail sobre a mesa CRT',mikhailNotebook,.87,.018);
+// Caderno fechado de capa dura, com lombada, folhas claras, elástico e etiqueta legível.
+groupBox(mikhailNotebook,.34,.058,.245,notebookCover,0,0,0);
+groupBox(mikhailNotebook,.315,.020,.218,Mat(0xb8ad91),0,.030,0);
+groupBox(mikhailNotebook,.055,.064,.25,Mat(0x292e2a),-.145,.002,0);
+groupBox(mikhailNotebook,.018,.062,.215,rust,.145,.001,0);
+for(const sz of [-.104,.104])groupBox(mikhailNotebook,.30,.004,.008,Mat(0xddd0b4),0,.041,sz);
+const mikhailLabel=document.createElement('canvas');mikhailLabel.width=384;mikhailLabel.height=144;const mlc=mikhailLabel.getContext('2d');mlc.fillStyle='#b6aa8e';mlc.fillRect(0,0,384,144);mlc.strokeStyle='#655944';mlc.lineWidth=5;mlc.strokeRect(5,5,374,134);mlc.fillStyle='#333831';mlc.textAlign='center';mlc.font='bold 29px monospace';mlc.fillText('CADERNO DE MIKHAIL',192,58);mlc.font='bold 24px monospace';mlc.fillText('М. ПЕТРОВ · 1981',192,101);
+const mikhailTag=new THREE.Mesh(new THREE.PlaneGeometry(.285,.105),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(mikhailLabel),side:THREE.DoubleSide}));mikhailTag.rotation.x=-Math.PI/2;mikhailTag.position.set(0,.043,0);mikhailNotebook.add(mikhailTag);
+const notebookPencil=beamBetween(mikhailNotebook,[-.105,.052,-.075],[.105,.052,-.075],.009,Mat(0x8a5940),6);notebookPencil.rotation.z=.015;
+mikhailNotebook.rotation.y=-.12;mikhailNotebook.position.set(1.45,.8975,-.07);booth.add(mikhailNotebook);registerGrounded('Caderno de Mikhail sobre a mesa CRT',mikhailNotebook,.87,.018);
 
 // Rádio soviético de ondas médias no balcão: o ruído da primeira ronda vem deste aparelho.
 const guardRadio=new THREE.Group(),radioCase=Mat(0x39352d,{roughness:.92}),radioFace=Mat(0x202725,{metalness:.18,roughness:.72});
@@ -1058,7 +1083,35 @@ for(let i=0;i<7;i++){const slat=groupBox(guardRadio,.012,.105,.012,metal,-.19+i*
 groupBox(guardRadio,.20,.055,.012,Mat(0x7a755e,{emissive:0x17170f,emissiveIntensity:.08}),.15,.18,-.195);
 for(const x of [.19,.25]){const knob=new THREE.Mesh(new THREE.CylinderGeometry(.031,.031,.026,12),metal);knob.rotation.x=Math.PI/2;knob.position.set(x,.075,-.192);guardRadio.add(knob)}
 beamBetween(guardRadio,[-.22,.27,.12],[-.29,.70,.16],.009,metal,6);guardRadio.position.set(.92,1.08,.87);booth.add(guardRadio);registerGrounded('Rádio da guarita no balcão',guardRadio,1.08,.012);
-const guardPhone=new THREE.Group();groupBox(guardPhone,.28,.10,.22,black,0,0,0);groupBox(guardPhone,.23,.035,.07,metal,0,.065,-.03);const handset=beamBetween(guardPhone,[-.12,.12,.08],[.12,.12,.08],.035,black,8);guardPhone.position.set(.34,1.13,.88);booth.add(guardPhone);registerGrounded('Telefone da guarita no balcão',guardPhone,1.08,.012);
+const guardPhone=new THREE.Group();
+// Telefone fixo de baquelite: base inclinada, disco giratório, teclas/aberturas e fone removível.
+const phoneCase=Mat(0x242a28,{roughness:.86}),phoneEdge=Mat(0x4b514a,{metalness:.22,roughness:.78}),phoneDial=Mat(0x141a19,{roughness:.66});
+groupBox(guardPhone,.43,.105,.325,phoneCase,0,.058,0);
+groupBox(guardPhone,.39,.026,.285,phoneEdge,0,.112,-.012);
+groupBox(guardPhone,.25,.012,.16,phoneCase,0,.125,.048);
+const dialDisk=new THREE.Mesh(new THREE.CylinderGeometry(.104,.104,.018,16),phoneDial);dialDisk.position.set(0,.145,.055);guardPhone.add(dialDisk);
+const dialRim=new THREE.Mesh(new THREE.TorusGeometry(.105,.009,6,18),phoneEdge);dialRim.rotation.x=Math.PI/2;dialRim.position.set(0,.155,.055);guardPhone.add(dialRim);
+const dialCenter=new THREE.Mesh(new THREE.CylinderGeometry(.044,.044,.012,12),Mat(0x77745e,{metalness:.32,roughness:.6}));dialCenter.position.set(0,.158,.055);guardPhone.add(dialCenter);
+for(let i=0;i<10;i++){const a=i*Math.PI*2/10-Math.PI/2,x=Math.cos(a)*.078,z=.055+Math.sin(a)*.078;const hole=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.009,8),black);hole.position.set(x,.158,z);guardPhone.add(hole);const rim=new THREE.Mesh(new THREE.TorusGeometry(.014,.003,4,10),phoneEdge);rim.rotation.x=Math.PI/2;rim.position.set(x,.163,z);guardPhone.add(rim)}
+// Fone receptor de baquelite em peça única: cápsulas menores ligadas por um arco espesso.
+// O perfil contínuo evita a leitura de dois discos soltos quando visto de cima.
+const handsetPath=new THREE.CatmullRomCurve3([
+ new THREE.Vector3(-.17,.265,-.075),new THREE.Vector3(-.145,.315,-.075),
+ new THREE.Vector3(-.085,.348,-.075),new THREE.Vector3(0,.36,-.075),
+ new THREE.Vector3(.085,.348,-.075),new THREE.Vector3(.145,.315,-.075),
+ new THREE.Vector3(.17,.265,-.075)
+]);
+const handsetGrip=new THREE.Mesh(new THREE.TubeGeometry(handsetPath,18,.043,6,false),phoneCase);guardPhone.add(handsetGrip);
+for(const x of [-.155,.155]){
+ const bell=new THREE.Mesh(new THREE.CylinderGeometry(.050,.047,.075,10),phoneCase);bell.rotation.z=Math.PI/2;bell.position.set(x,.255,-.075);guardPhone.add(bell);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.038,.038,.009,10),phoneEdge);cap.rotation.z=Math.PI/2;cap.position.set(x*1.25,.255,-.075);guardPhone.add(cap);
+ const hook=groupBox(guardPhone,.040,.065,.040,phoneEdge,x,.185,-.075);
+}
+// Cabo espiral curto ligado à lateral; tubo de baixa segmentação para manter o aspecto PS1.
+const cordPts=[];for(let i=0;i<25;i++){const t=i/24,a=t*Math.PI*10;cordPts.push(new THREE.Vector3(-.205-Math.cos(a)*.018,.115+Math.sin(a)*.018,-.01-t*.13))}const phoneCord=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cordPts),48,.006,4,false),phoneEdge);guardPhone.add(phoneCord);
+// Pequena etiqueta de fábrica integrada ao telefone (não é sinalização de ambiente).
+const phoneBadge=new THREE.Mesh(new THREE.PlaneGeometry(.235,.062),new THREE.MeshBasicMaterial({map:roomPlaqueTexture('LINHA 17','GUARITA · 1994'),side:THREE.DoubleSide}));phoneBadge.position.set(0,.119,.166);guardPhone.add(phoneBadge);
+guardPhone.position.set(.34,1.13,.88);booth.add(guardPhone);registerGrounded('Telefone fixo de baquelite no balcão',guardPhone,1.08,.012);
 // Painel de chaves para a parede posterior: placa, parafusos, cinco pinos e chaves
 // penduradas. O conjunto fica separado do relógio e do calendário.
 const guardKeySet=new THREE.Group();
@@ -1260,10 +1313,10 @@ let loadedAssets=0,totalAssets=6;
 function setAssetStatus(message){$('assetstatus').textContent=message}
 if(!sceneLoader)setAssetStatus('ASSETS EXTERNOS OFFLINE · FALLBACK LOCAL');
 function markAssetLoaded(name){loadedAssets++;setAssetStatus('MODELOS 3D · '+loadedAssets+'/'+totalAssets+' · '+name)}
-// Bancos e gangorra reais, gratuitos e CC0. O jogo tenta primeiro os arquivos locais;
-// se o jogador não executar o downloader, busca as mesmas versões fixadas no site de origem.
+// Banco CC0 opcional e gangorra low-poly original incluída no pacote.
+// A gangorra local não depende de internet e não é substituída por modelos remotos.
 const PARK_BENCH_GLB='https://tevy.dev/models/park-bench/v1/lod0.glb';
-const PLAYGROUND_SEESAW_GLB='https://tevy.dev/models/playground-seesaw/v1/lod0.glb';
+const PLAYGROUND_SEESAW_GLB=null; // Modelo original incluído no pacote; sem substituição remota.
 let importedSeesawPart=null;
 function clonePropMaterials(root,darken=1){
  root.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;if(Array.isArray(o.material))o.material=o.material.map(m=>{const c=m.clone();if(c.color)c.color.multiplyScalar(darken);c.roughness=Math.max(c.roughness||.7,.86);return c});else if(o.material){o.material=o.material.clone();if(o.material.color)o.material.color.multiplyScalar(darken);o.material.roughness=Math.max(o.material.roughness||.7,.86)}});
@@ -1282,6 +1335,7 @@ function updateGroundAuditFallback(fallback,replacement,label){
 function loadPropWithLocalFallback(localURL,remoteURL,onLoad,onFail){
  if(!sceneLoader){onFail?.(new Error('GLTFLoader indisponível'));return}
  sceneLoader.load(localURL,onLoad,undefined,localError=>{
+  if(!remoteURL){console.warn('[ДВОР] Modelo local original indisponível; mantendo o modelo procedural.',localError);onFail?.(localError);return}
   console.info('[ДВОР] Asset local não encontrado; tentando o modelo CC0 online:',localURL);
   sceneLoader.load(remoteURL,onLoad,undefined,remoteError=>{console.warn('[ДВОР] Modelo 3D não carregou; mantendo fallback local.',localError,remoteError);onFail?.(remoteError)});
  });
@@ -1295,10 +1349,10 @@ if(sceneLoader){
   markAssetLoaded('BANCOS CC0 · TEVY');
  },()=>setAssetStatus('BANCOS · FALLBACK LOCAL'));
  loadPropWithLocalFallback('modelos/props/playground_seesaw.glb',PLAYGROUND_SEESAW_GLB,gltf=>{
-  const source=gltf.scene;const fitted=fitProp(source,3.12,18,4,Math.PI/2,.72);
+  const source=gltf.scene;const fitted=fitProp(source,3.12,18,4,0,.86);
   importedSeesawPart=fitted.model.getObjectByName('seesaw')||null;
   updateGroundAuditFallback(see,fitted.root,'Gangorra CC0 · Tevy');
-  markAssetLoaded('GANGORRA CC0 · TEVY');
+  markAssetLoaded('GANGORRA ORIGINAL · LOW-POLY');
  },()=>setAssetStatus('GANGORRA · FALLBACK LOCAL'));
 }
 // Contentor metálico realista CC0, com fallback local caso o CDN não responda.
@@ -1381,15 +1435,24 @@ const initialPlate=new THREE.Mesh(new THREE.PlaneGeometry(.35,.13),new THREE.Mes
 swing.position.set(-6,0,-2);scene.add(swing);CIRC.push([-6,-2,1.65]);registerGrounded('Balanço',swing,0,.04);
 // Banco de ripas com suportes enferrujados.
 const bench=new THREE.Group();groupBox(bench,2.1,.13,.55,wood,0,.62,0);groupBox(bench,2.1,.13,.12,wood,0,.98,-.2);groupBox(bench,2.1,.13,.12,wood,0,1.19,-.2);for(const x of [-.8,.8]){groupBox(bench,.13,.8,.13,rust,x,.40,0);groupBox(bench,.13,.12,.75,rust,x,.18,0);groupBox(bench,.10,.70,.10,rust,x,.98,-.2)}bench.position.set(14,0,-4);scene.add(bench);CIRC.push([14,-4,1.15]);registerGrounded('Banco do pátio (fallback)',bench,0,.05);
-// Gangorra de madeira abandonada.
-const see=new THREE.Group();
-// Base assentada no chão, apoio central triangular e eixo horizontal em contato com a prancha.
-groupBox(see,.56,.16,.52,concreteDark,0,.08,0);
-const fulcrum=new THREE.Mesh(new THREE.ConeGeometry(.30,.64,6),concreteDark);fulcrum.position.set(0,.48,0);fulcrum.castShadow=true;see.add(fulcrum);
-const ful=cylinder(.055,.055,.62,metal,0,.72,0,10);ful.rotation.z=Math.PI/2;see.add(ful);
-groupBox(see,2.6,.13,.22,wood,0,.77,0);
-for(const x of [-1.1,1.1]){groupBox(see,.075,.42,.075,metal,x,1.045,0);beamBetween(see,[x-.12,1.24,0],[x+.12,1.24,0],.025,rust,8);}
-see.position.set(18,0,4);see.rotation.z=0;scene.add(see);CIRC.push([18,4,1.75]);registerGrounded('Gangorra (fallback)',see,0,.04);
+// Gangorra abandonada · fallback low-poly detalhado, com escala infantil e sinais de uso.
+const see=new THREE.Group(),seeWood=Mat(0x594735,{roughness:1}),seePaint=Mat(0x71564a,{roughness:1}),seeMetal=Mat(0x414844,{metalness:.34,roughness:.9});
+// Sapatas de fixação, parafusos e apoio duplo em A.
+groupBox(see,.72,.15,.64,concreteDark,0,.075,0);for(const x of [-.25,.25]){const foot=groupBox(see,.16,.05,.72,seeMetal,x,.17,0);for(const z of [-.25,.25]){const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.018,8),Mat(0x8a8069,{metalness:.45}));bolt.position.set(x,.205,z);see.add(bolt)}}
+for(const x of [-.17,.17]){beamBetween(see,[x-.12,.20,-.27],[x,.70,0],.085,seeMetal,6);beamBetween(see,[x+.12,.20,-.27],[x,.70,0],.085,seeMetal,6);beamBetween(see,[x-.12,.20,-.27],[x+.12,.20,-.27],.065,seeMetal,6)}
+const ful=cylinder(.065,.065,.58,seeMetal,0,.72,0,10);ful.rotation.z=Math.PI/2;see.add(ful);for(const x of [-.31,.31]){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.045,10),rust);cap.rotation.z=Math.PI/2;cap.position.set(x,.72,0);see.add(cap)}
+// Prancha central em madeira com reforço inferior e faixas de tinta antiga.
+groupBox(see,2.72,.15,.24,seeWood,0,.79,0);groupBox(see,2.45,.055,.18,seeMetal,0,.685,0);
+for(const x of [-1.13,-.97,.97,1.13]){const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.018,8),Mat(0x9b8b69,{metalness:.45}));bolt.position.set(x,.873,0);see.add(bolt)}
+for(const x of [-.95,.95]){const seat=groupBox(see,.62,.11,.48,seePaint,x,.91,0);groupBox(see,.62,.08,.07,seeWood,x,1.00,-.205);groupBox(see,.62,.08,.07,seeWood,x,1.00,.205);
+ // Pegadores laterais e apoio para os pés identificam a função infantil da estrutura.
+ for(const z of [-.19,.19]){beamBetween(see,[x-.20,1.08,z],[x+.20,1.08,z],.022,seeMetal,6)}
+ const footrest=groupBox(see,.38,.055,.12,seeMetal,x,.47,.34);footrest.rotation.z=x<0?.02:-.02;
+}
+for(const x of [-1.22,1.22]){beamBetween(see,[x,.78,-.22],[x,1.16,-.22],.035,seeMetal,6);const grip=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),rust);grip.position.set(x,1.17,-.22);see.add(grip)}
+// Restos de tinta desbotada, sem cores saturadas nem aumento de polígonos.
+groupBox(see,.36,.012,.19,Mat(0x7a5b48),-.78,.989,.015);groupBox(see,.36,.012,.19,Mat(0x59605b),.78,.989,.015);
+see.position.set(18,0,4);see.rotation.z=0;scene.add(see);CIRC.push([18,4,1.75]);registerGrounded('Gangorra low-poly com assentos e pegadores (fallback)',see,0,.04);
 // V11.26 — SALA DE ENERGIA EXPLORÁVEL (substitui o antigo bloco maciço sem interior).
 // A sala é um edifício técnico independente, com abertura real, paredes laterais,
 // fundo, teto, piso, colisões segmentadas e equipamento visível por dentro.
@@ -1426,9 +1489,6 @@ function serviceArea(){
  // Soleira baixa e faixa de segurança no piso, sem criar degrau bloqueador.
  groupBox(g,doorW+.25,.07,.36,concreteDark,0,.035,front+.07);
  for(const x of [-1.0,-.72,-.44,.44,.72,1.0]){const stripe=groupBox(g,.10,.012,.42,warningYellow,x,.171,front+.28);stripe.rotation.y=0}
- // Placa externa esmaltada, fixada acima da entrada.
- const signBack=groupBox(g,2.36,.42,.10,dark,0,2.72,front+.02);
- const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.22,.32),new THREE.MeshBasicMaterial({map:enamelPlaqueTexture('ЭЛЕКТРОЩИТОВАЯ · 220 В')}));sign.position.set(0,2.72,front+.078);g.add(sign);
  // Caixa de corte e medição junto à ombreira esquerda, semelhante a equipamento predial de época.
  groupBox(g,.78,1.06,.20,cabinet,-2.45,1.35,front+.04);
  groupBox(g,.64,.88,.035,dark,-2.45,1.35,front+.155);
@@ -1445,6 +1505,8 @@ function serviceArea(){
   groupBox(g,.045,.40,.035,steelRoom,x+.57,1.40,panelFront+.12);
   const labelCanvas=document.createElement('canvas');labelCanvas.width=256;labelCanvas.height=64;const labelCtx=labelCanvas.getContext('2d');labelCtx.fillStyle='#c3c0ae';labelCtx.fillRect(0,0,256,64);labelCtx.fillStyle='#343b37';labelCtx.font='bold 25px monospace';labelCtx.textAlign='center';labelCtx.textBaseline='middle';labelCtx.fillText(x<0?'ВВОД / 220V':'РАСПРЕДЕЛЕНИЕ',128,32);const labelTex=new THREE.CanvasTexture(labelCanvas);const labelMesh=new THREE.Mesh(new THREE.PlaneGeometry(.94,.20),new THREE.MeshBasicMaterial({map:labelTex}));labelMesh.position.set(x,2.18,panelFront+.112);g.add(labelMesh);
  }
+ // Identificação do equipamento que a missão pede para inspecionar.
+ const panelTitle=new THREE.Mesh(new THREE.PlaneGeometry(1.72,.24),new THREE.MeshBasicMaterial({map:roomPlaqueTexture('QUADRO DE DISTRIBUIÇÃO','220 V · BLOCO 17'),side:THREE.DoubleSide}));panelTitle.position.set(0,2.67,back+.34+.24+.13);g.add(panelTitle);
  // Três instrumentos analógicos na frente do quadro.
  for(const [x,y] of [[-1.02,2.18],[0,2.18],[1.02,2.18]]){
   const gaugeZ=back+.34+.24+.14;
@@ -1534,9 +1596,6 @@ for(const y of [.64,1.52])groupBox(serviceDoorPivot,1.04,.055,.045,Mat(0x35403d,
 for(const x of [.15,1.19])groupBox(serviceDoorPivot,.035,1.94,.028,heatMetal,x,1.17,.08);
 const handle=new THREE.Mesh(new THREE.TorusGeometry(.065,.012,7,14),Mat(0xb09a70,{metalness:.55,roughness:.55}));handle.position.set(1.08,1.05,.10);serviceDoorPivot.add(handle);
 const peephole=new THREE.Mesh(new THREE.CircleGeometry(.035,12),black);peephole.position.set(.67,1.80,.07);serviceDoorPivot.add(peephole);
-// Placa exterior de esmalte fixada no lintel, virada para o pátio.
-const hsign=document.createElement('canvas');hsign.width=256;hsign.height=80;const hctx=hsign.getContext('2d');hctx.fillStyle='#454b46';hctx.fillRect(0,0,256,80);hctx.strokeStyle='#988f7a';hctx.strokeRect(4,4,248,72);hctx.fillStyle='#bbb29a';hctx.font='bold 23px monospace';hctx.textAlign='center';hctx.fillText('ТЕПЛО · ПОДВАЛ',128,49);
-const heatLabel=new THREE.Mesh(new THREE.PlaneGeometry(1.02,.32),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(hsign),side:THREE.DoubleSide}));heatLabel.position.set(0,2.56,-.075);heatCorner.add(heatLabel);
 // Uma luminária industrial pequena e fraca; não altera a iluminação global do pátio.
 groupBox(heatCorner,.42,.10,.18,heatMetal,0,2.66,-.16);const entryBulb=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),new THREE.MeshBasicMaterial({color:0x9b825c}));entryBulb.position.set(0,2.58,-.18);heatCorner.add(entryBulb);
 beamBetween(heatCorner,[-1.30,2.55,.32],[-1.30,.38,.32],.025,heatMetal,7);groupBox(heatCorner,.28,.22,.12,heatRust,-1.30,2.30,.34);
@@ -1620,7 +1679,7 @@ const viewScene=new THREE.Scene(),viewCamera=new THREE.PerspectiveCamera(70,1,.0
 function syncViewCameraProjection(){viewCamera.aspect=camera.aspect;viewCamera.fov=camera.fov;viewCamera.updateProjectionMatrix()}
 addEventListener('resize',syncViewCameraProjection);
 const hand=new THREE.Group(),steel=Mat(0x3b4142,{metalness:.72,roughness:.42}),rubber=Mat(0x202321);function handCyl(r1,r2,h,m,z){const o=cylinder(r1,r2,h,m,0,0,0,24);o.rotation.x=Math.PI/2;o.position.z=z;hand.add(o)}handCyl(.04,.04,.25,steel,0);handCyl(.055,.045,.10,rubber,-.17);handCyl(.05,.05,.025,steel,.14);const lens=new THREE.Mesh(new THREE.CircleGeometry(.046,24),new THREE.MeshBasicMaterial({color:0x1a1d1e}));lens.position.z=-.132;hand.add(lens);const handBase=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),rubber);handBase.scale.set(.055,.06,.09);handBase.position.set(.04,-.02,.06);hand.add(handBase);hand.position.set(.18,-.17,-.22);viewScene.add(hand);
-let flashlight=false,flashK=0,muted=!!settings.audio.muted,AC=null,master=null,noiseBuffer=null,audioBuses=null;
+let flashlight=false,flashK=0,muted=!!settings.audio.muted,AC=null,master=null,audioLimiter=null,noiseBuffer=null,audioBuses=null;
 function syncShadowPolicy(forceUpdate=false){
  const mode=settings.graphics.shadows,dynamicShadows=mode==='medium'||mode==='high';
  renderer.shadowMap.enabled=dynamicShadows;renderer.shadowMap.autoUpdate=dynamicShadows;
@@ -1635,11 +1694,11 @@ let audioLibraryLoading=false,audioLibraryReady=false,lastAudioSceneAt=0,lastAud
 const AUDIO_FILES={
  music_menu:'music/music_menu.ogg',music_exploration:'music/music_exploration.ogg',music_investigation:'music/music_investigation.ogg',music_tension:'music/music_tension.ogg',music_ending:'music/music_ending.ogg',
  ambience_exterior:'ambience/ambience_exterior.ogg',ambience_corridor:'ambience/ambience_corridor.ogg',ambience_guard_booth:'ambience/ambience_guard_booth.ogg',ambience_playground:'ambience/ambience_playground.ogg',ambience_boiler_room:'ambience/ambience_boiler_room.ogg',ambience_electrical_room:'ambience/ambience_electrical_room.ogg',ambience_archive:'ambience/ambience_archive.ogg',ambience_apartment_47:'ambience/ambience_apartment_47.ogg',
- footstep_snow:'sfx/footstep_snow.ogg',footstep_concrete:'sfx/footstep_concrete.ogg',footstep_wood:'sfx/footstep_wood.ogg',footstep_metal:'sfx/footstep_metal.ogg',swing_creak:'sfx/swing_creak.ogg',pipe_knock:'sfx/pipe_knock.ogg',radio_static:'sfx/radio_static.ogg',tape_hiss:'sfx/tape_hiss.ogg',door_creak:'sfx/door_creak.ogg',telephone_ring:'sfx/telephone_ring.ogg',crt_power_tick:'sfx/crt_power_tick.ogg',three_pulse_signal:'sfx/three_pulse_signal.ogg'
+ footstep_snow:'sfx/footstep_snow.ogg',footstep_concrete:'sfx/footstep_concrete.ogg',footstep_wood:'sfx/footstep_wood.ogg',footstep_metal:'sfx/footstep_metal.ogg',swing_creak:'sfx/swing_creak.ogg',pipe_knock:'sfx/pipe_knock.ogg',radio_static:'sfx/radio_static.ogg',tape_hiss:'sfx/tape_hiss.ogg',door_creak:'sfx/door_creak.ogg',telephone_ring:'sfx/telephone_ring.ogg',crt_power_tick:'sfx/crt_power_tick.ogg',three_pulse_signal:'sfx/three_pulse_signal.ogg',typewriter_tick:'sfx/typewriter_tick.ogg'
 };
 function audioVolumeForBus(name){if(name==='music')return settings.audio.musicMuted?0:settings.audio.music;if(name==='spatial')return settings.audio.spatial*settings.audio.effects;if(name==='signals')return settings.audio.signals;return settings.audio[name]??1}
 function applyAudioMix(){if(!AC||!master||!audioBuses)return;const now=AC.currentTime;master.gain.setTargetAtTime(muted?0:settings.audio.master,now,.04);for(const key of audioBusesNames)audioBuses[key].gain.setTargetAtTime(gameAudioPaused?0:audioVolumeForBus(key),now,.04)}
-async function loadAudioLibrary(){if(audioLibraryReady||audioLibraryLoading||!AC)return;audioLibraryLoading=true;const entries=Object.entries(AUDIO_FILES);await Promise.all(entries.map(async([key,path])=>{try{const response=await fetch('assets/audio/'+path,{cache:'force-cache'});if(!response.ok)throw new Error('HTTP '+response.status+' · '+path);const bytes=await response.arrayBuffer();audioBuffers[key]=await AC.decodeAudioData(bytes.slice(0));}catch(err){console.warn('[ДВОР ÁUDIO] Recurso indisponível:',key,err)}}));audioLibraryLoading=false;audioLibraryReady=true;console.info('[ДВОР ÁUDIO] Biblioteca carregada:',Object.keys(audioBuffers).length+'/'+entries.length,'recursos.');updateAudioScene(true);}
+async function loadAudioLibrary(){if(audioLibraryLoading||!AC)return;const allEntries=Object.entries(AUDIO_FILES),entries=allEntries.filter(([key])=>!audioBuffers[key]);if(!entries.length){audioLibraryReady=true;return;}audioLibraryLoading=true;await Promise.all(entries.map(async([key,path])=>{try{const response=await fetch('assets/audio/'+path,{cache:'force-cache'});if(!response.ok)throw new Error('HTTP '+response.status+' · '+path);const bytes=await response.arrayBuffer();audioBuffers[key]=await AC.decodeAudioData(bytes.slice(0));}catch(err){console.warn('[ДВОР ÁUDIO] Recurso indisponível; será tentado novamente:',key,err)}}));audioLibraryLoading=false;const loaded=Object.keys(audioBuffers).length;audioLibraryReady=loaded>0;const missing=allEntries.map(([key])=>key).filter(key=>!audioBuffers[key]);console.info('[ДВОР ÁUDIO] Biblioteca carregada:',loaded+'/'+allEntries.length,'recursos.');if(missing.length)console.error('[ДВОР ÁUDIO] Recursos ausentes:',missing.join(', '),'· confira a pasta assets/audio e tente novamente com um clique.');if(audioLibraryReady)updateAudioScene(true);}
 function fadeOutAudioLoop(slot,seconds=2){const old=activeAudioLoops[slot];if(!old)return;delete activeAudioLoops[slot];const now=AC.currentTime;old.gain.gain.cancelScheduledValues(now);old.gain.gain.setValueAtTime(Math.max(.0001,old.gain.gain.value),now);old.gain.gain.linearRampToValueAtTime(.0001,now+seconds);try{old.source.stop(now+seconds+.08)}catch(_){} }
 function setAudioLoop(slot,key,bus,level,fadeSeconds=2.6){if(!AC||!audioBuffers[key])return;const current=activeAudioLoops[slot],now=AC.currentTime;if(current&&current.key===key){current.gain.gain.setTargetAtTime(level,now,.35);return}const source=AC.createBufferSource(),gain=AC.createGain();source.buffer=audioBuffers[key];source.loop=true;gain.gain.setValueAtTime(.0001,now);source.connect(gain);gain.connect(audioBus(bus));source.onended=()=>{try{source.disconnect();gain.disconnect()}catch(_){}};source.start(now);gain.gain.linearRampToValueAtTime(level,now+fadeSeconds);activeAudioLoops[slot]={key,source,gain};if(current){current.gain.gain.cancelScheduledValues(now);current.gain.gain.setValueAtTime(Math.max(.0001,current.gain.gain.value),now);current.gain.gain.linearRampToValueAtTime(.0001,now+fadeSeconds);try{current.source.stop(now+fadeSeconds+.08)}catch(_){}}}
 function setPannerPosition(panner,x,y,z){if(panner.positionX){panner.positionX.setValueAtTime(x,AC.currentTime);panner.positionY.setValueAtTime(y,AC.currentTime);panner.positionZ.setValueAtTime(z,AC.currentTime)}else panner.setPosition(x,y,z)}
@@ -1647,28 +1706,38 @@ function updateAudioListener(){if(!AC)return;const l=AC.listener;if(l.positionX)
 function playAudioClip(key,bus='effects',level=.45,position=null,maxDistance=42,playbackRate=1){if(!AC||muted)return false;const buffer=audioBuffers[key];if(!buffer)return false;const source=AC.createBufferSource(),gain=AC.createGain();source.buffer=buffer;source.playbackRate.value=playbackRate;gain.gain.value=level;source.connect(gain);let panner=null;if(position){panner=AC.createPanner();panner.panningModel='HRTF';panner.distanceModel='inverse';panner.refDistance=2.5;panner.maxDistance=maxDistance;panner.rolloffFactor=1.05;setPannerPosition(panner,position.x,1.25,position.z);gain.connect(panner);panner.connect(audioBus('spatial'));if(roomReverbSend)panner.connect(roomReverbSend)}else gain.connect(audioBus(bus));source.onended=()=>{try{source.disconnect();gain.disconnect();panner?.disconnect()}catch(_){}};source.start(0);return true}
 function playSpatialAudio(key,x,z,level=.42,maxDistance=42){updateAudioListener();return playAudioClip(key,'spatial',level,{x,z},maxDistance)}
 function currentAudioZone(){const x=P.x,z=P.z;if(x>-11.3&&x<-4.7&&z>19.6&&z<24.8)return 'guard_booth';const zones=[['playground',-6,-2,7.4],['boiler_room',-36,12.5,6.8],['electrical_room',30,-30,7.0],['archive',43.57,-6.59,7.2],['apartment_47',-16,39,7.4]];let best=null;for(const [id,cx,cz,r] of zones){const d=Math.hypot(x-cx,z-cz);if(!best||d<best.d)best={id,d,r}}if(best&&best.d<best.r)return best.id;if(best&&best.d<best.r+5.5)return 'corridor';const nearBooth=Math.hypot(x+8,z-22);if(nearBooth<9)return 'corridor';return 'exterior'}
-function currentMusicTrack(){if(state==='menu')return 'music_menu';if(state==='end')return 'music_ending';const zone=currentAudioZone();if((zone==='archive'||zone==='apartment_47')&&currentRound<2)return 'music_investigation';if(currentRound===0)return 'music_exploration';if(currentRound===1)return 'music_investigation';return 'music_tension'}
-function updateAudioScene(force=false){if(!AC||!audioLibraryReady||muted)return;const now=performance.now();if(!force&&now-lastAudioSceneAt<550)return;lastAudioSceneAt=now;updateAudioListener();const zone=state==='menu'?'exterior':currentAudioZone(),music=currentMusicTrack();if(force||zone!==lastAudioZone){lastAudioZone=zone;const ambienceLevels={exterior:.38,playground:.30,corridor:.23,guard_booth:.24,boiler_room:.31,electrical_room:.25,archive:.14,apartment_47:.17};setAudioLoop('ambience','ambience_'+zone,'ambience',ambienceLevels[zone]??.24,4.8);if(roomReverbSend){const wet={exterior:.012,playground:.07,corridor:.18,guard_booth:.12,boiler_room:.14,electrical_room:.12,archive:.10,apartment_47:.22}[zone]??.04;roomReverbSend.gain.setTargetAtTime(wet,AC.currentTime,.55)}}if(force||music!==lastAudioMusic){lastAudioMusic=music;const level=music==='music_menu'?.26:music==='music_ending'?.30:music==='music_tension'?.12:music==='music_investigation'?.11:.09;setAudioLoop('music',music,'music',level,5.2)}}
-function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:settings.audio.master;master.connect(AC.destination);audioBuses={};for(const key of audioBusesNames){audioBuses[key]=AC.createGain();audioBuses[key].gain.value=audioVolumeForBus(key);audioBuses[key].connect(master)}noiseBuffer=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+function currentMusicTrack(){if(state==='menu')return 'music_menu';if(state==='end')return 'music_ending';const zone=currentAudioZone();if(zone==='archive')return 'music_investigation';if(zone==='apartment_47')return currentRound>=2?'music_tension':'music_investigation';return 'music_exploration'}
+function updateAudioScene(force=false){if(!AC||!audioLibraryReady||muted)return;const now=performance.now();if(!force&&now-lastAudioSceneAt<550)return;lastAudioSceneAt=now;updateAudioListener();const zone=state==='menu'?'exterior':currentAudioZone(),music=currentMusicTrack();if(force||zone!==lastAudioZone){lastAudioZone=zone;const ambienceLevels={exterior:.78,playground:.72,corridor:.70,guard_booth:.68,boiler_room:.74,electrical_room:.74,archive:.62,apartment_47:.68};setAudioLoop('ambience','ambience_'+zone,'ambience',ambienceLevels[zone]??.70,3.8);if(roomReverbSend){const wet={exterior:.012,playground:.07,corridor:.18,guard_booth:.12,boiler_room:.14,electrical_room:.12,archive:.10,apartment_47:.22}[zone]??.04;roomReverbSend.gain.setTargetAtTime(wet,AC.currentTime,.55)}}if(force||music!==lastAudioMusic){lastAudioMusic=music;const levels={music_menu:.45,music_ending:.48,music_tension:.34,music_investigation:.36,music_exploration:.32};setAudioLoop('music',music,'music',levels[music]??.32,4.2)}}
+function initAudio(){if(AC){if(Object.keys(audioBuffers).length<Object.keys(AUDIO_FILES).length)loadAudioLibrary();return;}AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:settings.audio.master;audioLimiter=AC.createDynamicsCompressor();audioLimiter.threshold.value=-2.5;audioLimiter.knee.value=2;audioLimiter.ratio.value=12;audioLimiter.attack.value=.003;audioLimiter.release.value=.16;master.connect(audioLimiter);audioLimiter.connect(AC.destination);audioBuses={};for(const key of audioBusesNames){audioBuses[key]=AC.createGain();audioBuses[key].gain.value=audioVolumeForBus(key);if(key!=='music')audioBuses[key].connect(master)}
+ // EQ exclusivo da música: limpa subgrave inútil, realça médios dos sintetizadores FM e suaviza o topo para evitar aspereza.
+ const musicHP=AC.createBiquadFilter(),musicLow=AC.createBiquadFilter(),musicMid=AC.createBiquadFilter(),musicHigh=AC.createBiquadFilter();
+ musicHP.type='highpass';musicHP.frequency.value=38;musicHP.Q.value=.707;
+ musicLow.type='lowshelf';musicLow.frequency.value=125;musicLow.gain.value=1.0;
+ musicMid.type='peaking';musicMid.frequency.value=920;musicMid.Q.value=.82;musicMid.gain.value=1.8;
+ musicHigh.type='highshelf';musicHigh.frequency.value=7600;musicHigh.gain.value=-2.2;
+ audioBuses.music.connect(musicHP);musicHP.connect(musicLow);musicLow.connect(musicMid);musicMid.connect(musicHigh);musicHigh.connect(master);
+ noiseBuffer=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  // Reverberação curta e discreta: resposta impulsiva sintética, usada somente por fontes posicionais em interiores.
  try{const impulse=AC.createBuffer(2,Math.floor(AC.sampleRate*1.05),AC.sampleRate);for(let ch=0;ch<2;ch++){const data=impulse.getChannelData(ch);for(let i=0;i<data.length;i++){const time=i/AC.sampleRate;data[i]=(Math.random()*2-1)*Math.exp(-time*(ch?4.9:4.3))*.42}}const convolver=AC.createConvolver();convolver.buffer=impulse;roomReverbSend=AC.createGain();roomReverbSend.gain.value=0;roomReverbReturn=AC.createGain();roomReverbReturn.gain.value=.20;roomReverbSend.connect(convolver);convolver.connect(roomReverbReturn);roomReverbReturn.connect(audioBus('spatial'))}catch(reverbError){roomReverbSend=null;roomReverbReturn=null;console.warn('[ДВОР ÁUDIO] Reverberação procedural indisponível; espacialização seca preservada.',reverbError)}
  applyAudioMix();loadAudioLibrary().catch(err=>console.warn('[ДВОР ÁUDIO] Não foi possível carregar a biblioteca local.',err));}
-function playFootstepFallback(){if(!AC||muted||!noiseBuffer)return;const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime;src.buffer=noiseBuffer;f.type='bandpass';f.frequency.value=rnd(700,1400);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+.14);src.connect(f);f.connect(g);g.connect(audioBus('effects'));src.start(t,rnd(0,1),.16)}
+function playFootstepFallback(){if(!AC||muted||!noiseBuffer)return;const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime;src.buffer=noiseBuffer;f.type='bandpass';f.frequency.value=rnd(700,1400);g.gain.setValueAtTime(.052,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);src.connect(f);f.connect(g);g.connect(audioBus('effects'));src.start(t,rnd(0,1),.18)}
 function audioStepSurface(){const zone=currentAudioZone();if(zone==='playground'||zone==='exterior')return 'footstep_snow';if(zone==='guard_booth'||zone==='apartment_47')return 'footstep_wood';if(zone==='boiler_room'||zone==='electrical_room')return 'footstep_metal';return 'footstep_concrete'}
-function footstep(){if(!playAudioClip(audioStepSurface(),'effects',.72,null,42,rnd(.93,1.07)))playFootstepFallback()}
+function footstep(){if(!playAudioClip(audioStepSurface(),'effects',.76,null,42,rnd(.93,1.07)))playFootstepFallback()}
 function soundClick(f=480,d=.09,v=.08){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(audioBus('ui'));o.start(t);o.stop(t+d)}
-function swingCreak(){if(!playSpatialAudio('swing_creak',-6,-2,.48,30)&&AC&&!muted){const t=AC.currentTime,o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(205,t);o.frequency.exponentialRampToValueAtTime(92,t+.31);f.type='bandpass';f.frequency.value=380;f.Q.value=1.2;g.gain.setValueAtTime(.018,t);g.gain.exponentialRampToValueAtTime(.0001,t+.36);o.connect(f);f.connect(g);g.connect(audioBus('effects'));o.start(t);o.stop(t+.37)}}
+function swingCreak(){if(!playSpatialAudio('swing_creak',-6,-2,.50,30)&&AC&&!muted){const t=AC.currentTime,o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(205,t);o.frequency.exponentialRampToValueAtTime(92,t+.31);f.type='bandpass';f.frequency.value=380;f.Q.value=1.2;g.gain.setValueAtTime(.018,t);g.gain.exponentialRampToValueAtTime(.0001,t+.36);o.connect(f);f.connect(g);g.connect(audioBus('effects'));o.start(t);o.stop(t+.37)}}
 // Ruído curto de grafite/caneta no papel, sincronizado com cada caractere revelado.
 let lastTypeTickAt=-1;
 function typewriterTick(character){
- if(!AC||muted||!master||!noiseBuffer||/\s/.test(character))return;
- const t=AC.currentTime;if(t-lastTypeTickAt<.018)return;lastTypeTickAt=t;
- const src=AC.createBufferSource(),filter=AC.createBiquadFilter(),gain=AC.createGain();
- src.buffer=noiseBuffer;filter.type='bandpass';filter.frequency.value=/[.,:;!?…—]/.test(character)?2050:rnd(2750,3550);filter.Q.value=.82;
- const level=/[.,:;!?…—]/.test(character)?.014:.009;
- gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(level,t+.002);gain.gain.exponentialRampToValueAtTime(.0001,t+.028);
- src.connect(filter);filter.connect(gain);gain.connect(audioBus('ui'));
- const maxOffset=Math.max(0,noiseBuffer.duration-.04);src.start(t,rnd(0,maxOffset),.032);
+ if(!AC||muted||!master||/\s/.test(character))return;
+ const t=AC.currentTime;if(t-lastTypeTickAt<.026)return;lastTypeTickAt=t;
+ const punctuation=/[.,:;!?…—]/.test(character);
+ if(playAudioClip('typewriter_tick','ui',punctuation?.44:.36,null,42,rnd(.91,1.09)))return;
+ // Fallback tonal curto: sem ruído branco para não produzir hiss durante documentos longos.
+ const osc=AC.createOscillator(),body=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();
+ osc.type='triangle';osc.frequency.setValueAtTime(punctuation?980:1420,t);osc.frequency.exponentialRampToValueAtTime(punctuation?620:880,t+.022);
+ body.type='sine';body.frequency.value=punctuation?210:285;f.type='lowpass';f.frequency.value=2600;f.Q.value=.7;
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(punctuation?.012:.009,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.036);
+ osc.connect(f);body.connect(f);f.connect(g);g.connect(audioBus('ui'));osc.start(t);body.start(t);osc.stop(t+.04);body.stop(t+.04);
 }
 function toggleSound(){muted=!muted;settings.audio.muted=muted;applyAudioMix();persistSettings();if($('cfgMute'))$('cfgMute').checked=muted;$('tape').innerHTML=(muted?'MUTE':'PLAY ▶')+'<br>SP 14.02.1994 '+timeString();showToast(muted?'SOM DESATIVADO':'SOM ATIVADO',1200)}
 function toggleFlash(){if(state!=='play'&&state!=='note')return;flashlight=!flashlight;syncShadowPolicy(true);soundClick(flashlight?820:480,.07,.09)}
@@ -1714,7 +1783,6 @@ function gateWing(side){
  beamBetween(northGate,[inner,.70,.04],[outer,1.62,.04],.022,gateRust,6);
 }
 gateWing(-1);gateWing(1);
-const gatePlate=new THREE.Mesh(new THREE.PlaneGeometry(1.0,.32),new THREE.MeshBasicMaterial({map:enamelPlaqueTexture('БЛОК 17')}));gatePlate.position.set(0,2.06,.235);northGate.add(gatePlate);
 // Implantação no limite NOROESTE do pátio. A ala oeste encaixa no canto do Bloco Oeste;
 // a ala leste retorna em diagonal e entra na quina sudoeste do Bloco Norte. Não fica isolada no pátio.
 northGate.position.set(-27,0,-23.0);scene.add(northGate);registerGrounded('Portão norte e alas da cerca',northGate,0,.05);
@@ -1770,17 +1838,48 @@ O livro parece ter recebido uma anotação enquanto você estava fora: “Она
 O cadastro afirma que Elena e Anya deixaram o Bloco 17 em 14 de fevereiro de 1981. A ficha não contém destino, recibo de entrega ou assinatura de recebimento. O arquivo de manutenção continua a abrir chamados para o apartamento 47. O caderno de Mikhail mostra que ele não confundia as datas: repetiu a noite de 14 de fevereiro por treze anos. Agora você sabe que A.M. significa Anna Mikhailovna — e que Mikhail Petrov era seu pai.`,tasks:[
   {id:'orlova',title:'Verificar a sala de aquecimento',x:-37.6,z:12.5,r:2.7,text:'Duas canecas estão na prateleira. Uma tem uma marca de batom já quase apagada; a outra, uma lasca no mesmo ponto em que o carrinho foi reparado. A garrafa térmica está aberta, mas o vapor não sobe da água: parece preso no gargalo. Sob a caneca menor há um bilhete de Orlova: “Elena não saiu com a menina. Mikhail foi procurar no pátio. Não deixem que transformem procura em mudança.” A senhora Orlova não está aqui. Pela primeira vez, o bilhete parece menos uma acusação contra Mikhail do que uma cobrança dirigida a todos os adultos que preferiram aceitar o formulário. Orlova também admite que ouviu as batidas e não foi até o portão; sua culpa não é a mesma, mas também existe.'},
   {id:'archive',title:'Consultar o arquivo de moradores',x:43.57,z:-6.59,r:2.8,text:'A ficha de Elena Sokolova registra “transferência concluída” em 14/02/1981. O campo de destino está vazio; o campo de dependentes foi raspado. Uma ficha de emergência, esquecida entre as folhas, identifica Anna Mikhailovna Sokolova como filha de Elena e Mikhail Petrov. A ordem de 14/02/1994 não pede uma nova ocupação: pede apenas a troca da fechadura do apartamento 47 e a devolução da chave ao vigia. Você recolhe a chave e a ficha. A ordem de serviço não foi aberta para um novo morador: foi aberta para permitir que alguém entrasse sem reativar o domicílio no cadastro. A diferença entre chave entregue e casa reconhecida tornou-se parte do problema.',item:'Chave do apartamento 47',key:true},
-  {id:'watchman',title:'Ler o caderno do vigia anterior',x:-8.45,z:22.55,r:2.6,text:'O caderno pertence a Mikhail Petrov. Entre rondas comuns, há uma confissão: “Anna Mikhailovna é minha filha. Elena pensou que eu a tinha levado para dentro. Eu pensei que ela a tinha levado. Fechei o portão para isolar o pátio e voltei tarde demais.” Na última página: “Eu a vi no balanço. Não estava sozinha. No vidro da guarita havia outro vigia, parado atrás de mim.” Mikhail assinou a transferência para encerrar a ocorrência. Não há registro de que tenha visto a menina partir.',item:'Caderno de Mikhail Petrov'}
+  {id:'watchman',title:'Ler o caderno do vigia anterior',x:-6.55,z:21.93,r:2.2,text:'O caderno pertence a Mikhail Petrov. Entre rondas comuns, há uma confissão: “Anna Mikhailovna é minha filha. Elena pensou que eu a tinha levado para dentro. Eu pensei que ela a tinha levado. Fechei o portão para isolar o pátio e voltei tarde demais.” Na última página: “Eu a vi no balanço. Não estava sozinha. No vidro da guarita havia outro vigia, parado atrás de mim.” Mikhail assinou a transferência para encerrar a ocorrência. Não há registro de que tenha visto a menina partir.',item:'Caderno de Mikhail Petrov'}
  ]},
  {title:'RONDA 05 · O NOME QUE FALTA',subtitle:'O nome que falta',start:240,end:360,transition:`06H00 · A NOITE NÃO TERMINA NO APARTAMENTO
 A fita não oferece uma explicação sobrenatural. Oferece duas pessoas tentando cumprir promessas diferentes na mesma noite. O livro, por outro lado, oferece uma explicação pronta: “mudança”. Você encontra seu próprio nome numa folha datada de 1981, num campo que deveria ter permanecido em branco. Antes de atender ao telefone, ainda há um lugar para onde voltar.`,tasks:[
   {id:'aptDoor',title:'Abrir o apartamento 47 · Entrada 4',x:-16,z:33.98,r:2.7,text:'A chave gira com dificuldade. A fechadura foi trocada em 1994, mas a marca de uma trava antiga permanece na madeira. A porta se abre para o quarto de Anya. Não há sinais de arrombamento nem de abandono recente: há uma camada regular de poeira, interrompida por pequenas marcas no caminho entre a cama e a porta.',requiresKey:true,action:'openApartment'},
   {id:'childRoom',title:'Examinar o quarto de Anya',x:-18.6,z:40.35,r:2.7,text:'O quarto está preservado como uma tarefa interrompida: cama estreita, brinquedos de madeira, desenhos e fotografias. No caderno escolar, Anya escreveu o nome completo — Anna Mikhailovna Sokolova — e desenhou duas rotas saindo do apartamento: uma até a guarita, outra até o balanço. Ao lado da primeira, escreveu “papai volta”. Ao lado da segunda, “mamãe também”. O desenho não mostra qual dos dois ela encontrou. Na margem, Anya escreveu os nomes dos cômodos em ordem inversa, como se praticasse o caminho no escuro: quarto, escada, guarita, pátio. A folha não prova que tenha feito o trajeto naquela noite; mostra que conhecia as duas rotas e esperava que os adultos cumprissem a parte deles.'},
   {id:'tape',title:'Reproduzir a fita de Elena',x:-13.15,z:42.62,r:2.7,text:'A fita começa com ruído de sala vazia. Elena diz: “Você precisa entrar. Está muito frio lá fora.” A criança responde: “Mas você prometeu que voltaria.” Depois vêm três batidas, uma pausa e o clique de um interruptor. O trecho não confirma quem estava do lado de fora. No final, quase inaudível, Elena diz o nome de Mikhail — não como uma acusação, mas como quem ainda espera que ele abra a porta.',item:'Fita cassete de Elena',action:'playTape'},
-  {id:'lastPage',title:'Ler a última página do livro na guarita',x:-8.28,z:22.10,r:2.8,text:'A folha é uma duplicata carbonada de fevereiro de 1981. O campo “vigia designado” está vazio no original, mas traz seu nome na cópia. A linha de situação da criança foi deixada em branco. No verso, Mikhail escreveu: “Não é mudança. É ausência.” A tinta dessa frase está seca; a assinatura sob ela parece recém-feita. Você percebe que o bloco não está repetindo a noite: está repetindo a classificação que nunca foi corrigida. O terminal da guarita reúne o DOSSIÊ 47 e a LINHA DO TEMPO. Compare a lista de evacuação, os relatos, os registros de manutenção e as tentativas de reabertura antes de decidir o que o livro deve afirmar.'},
+  {id:'lastPage',title:'Ler a última página do livro na guarita',x:-8.28,z:22.88,r:2.0,text:'A folha é uma duplicata carbonada de fevereiro de 1981. O campo “vigia designado” está vazio no original, mas traz seu nome na cópia. A linha de situação da criança foi deixada em branco. No verso, Mikhail escreveu: “Não é mudança. É ausência.” A tinta dessa frase está seca; a assinatura sob ela parece recém-feita. Você percebe que o bloco não está repetindo a noite: está repetindo a classificação que nunca foi corrigida. O terminal da guarita reúne o DOSSIÊ 47 e a LINHA DO TEMPO. Compare a lista de evacuação, os relatos, os registros de manutenção e as tentativas de reabertura antes de decidir o que o livro deve afirmar.'},
   {id:'swingFarewell',title:'Voltar ao balanço com o carrinho de madeira',x:-6,z:-2,r:2.8,text:'Você volta ao balanço. O carrinho que estava no vestíbulo aparece sob o assento, com a roda reparada voltada para cima. Se o colocou ali ou se o encontrou assim, já não consegue distinguir. As correntes param de ranger. No verso da chapa, além das iniciais A.M., há uma frase curta: “Я здесь” — “Estou aqui”. Pela primeira vez nesta noite, não há pegadas indo embora.',textWithToy:'Você leva o carrinho de madeira até o balanço e o deixa sob o assento. A roda reparada para de girar. As correntes ficam imóveis. Na parte de trás da chapa, as iniciais A.M. deixam de parecer uma assinatura: Anna Mikhailovna. Você não chama a menina. Não promete que vai voltar. Apenas deixa o brinquedo onde ela possa encontrá-lo.',textWithoutToy:'Você retorna ao balanço. O assento está imóvel. Abaixo dele, a neve guarda o contorno retangular de algo que esteve ali por muito tempo. Na parte de trás da chapa, as iniciais A.M. deixam de parecer uma assinatura: Anna Mikhailovna. Você não promete que vai voltar; registra apenas que esteve ali.'}
  ]}
 ];
+const TASK_GUIDANCE={
+ gate:{place:'PORTÃO NORTE',object:'CADEADO E CORRENTE',mapId:'gate'},
+ mail14:{place:'CORREIO · APARTAMENTO 14',object:'COMPARTIMENTO 14 / ENVELOPE',mapId:'mail'},
+ power:{place:'SALA DE ENERGIA',object:'QUADRO ELÉTRICO / VOLTÍMETRO',mapId:'power'},
+ stairToy:{place:'ENTRADA 3 · VESTÍBULO',object:'CARRINHO DE MADEIRA',mapId:'entry3'},
+ stairPhoto:{place:'ENTRADA 3 · VESTÍBULO',object:'FOTOGRAFIA DO PÁTIO',mapId:'entry3'},
+ stairDrawing:{place:'ENTRADA 3 · VESTÍBULO',object:'FOTOGRAFIA DOMÉSTICA',mapId:'entry3'},
+ footprints:{place:'PÁTIO CENTRAL · CAMINHO DO PARQUINHO',object:'PEGADAS NA NEVE',mapId:'playground'},
+ swing:{place:'PARQUINHO · BALANÇO',object:'ASSENTO / CHAPA A.M.',mapId:'playground'},
+ anya:{place:'PARQUINHO · BALANÇO',object:'FIGURA SENTADA',mapId:'playground'},
+ orlova:{place:'SALA DE AQUECIMENTO',object:'CANECAS E BILHETE DE ORLOVA',mapId:'heating'},
+ archive:{place:'ARQUIVO DE MORADORES · ENTRADA 3',object:'FICHÁRIO / FICHA SOKOLOVA',mapId:'archive'},
+ watchman:{place:'GUARITA · MESA DO TERMINAL',object:'CADERNO DE MIKHAIL PETROV',mapId:'booth'},
+ aptDoor:{place:'BLOCO 17 · APARTAMENTO 47',object:'PORTA / FECHADURA',mapId:'apartment47'},
+ childRoom:{place:'APARTAMENTO 47 · QUARTO DE ANYA',object:'QUARTO / CADERNO ESCOLAR',mapId:'apartment47'},
+ tape:{place:'APARTAMENTO 47 · QUARTO DE ANYA',object:'GRAVADOR / FITA CASSETE',mapId:'apartment47'},
+ lastPage:{place:'GUARITA · BALCÃO DE SERVIÇO',object:'LIVRO DE OCORRÊNCIAS',mapId:'booth'},
+ swingFarewell:{place:'PARQUINHO · BALANÇO',object:'ASSENTO / CHAPA A.M.',mapId:'playground'}
+};
+const MAP_PLACES=[
+ {id:'gate',code:'01',name:'PORTÃO NORTE',meta:'Cadeado · corrente',x:-27,z:-20.45},
+ {id:'mail',code:'02',name:'CORREIO · APTO. 14',meta:'Caixas de correspondência',x:-14.35,z:-31.75},
+ {id:'power',code:'03',name:'SALA DE ENERGIA',meta:'Quadro · gerador · transformador',x:30,z:-31.45},
+ {id:'entry3',code:'04',name:'ENTRADA 3 · VESTÍBULO',meta:'Carrinho · fotografias · arquivo',x:39.8,z:-9.65},
+ {id:'archive',code:'05',name:'ARQUIVO DE MORADORES',meta:'Fichários · cadastro',x:43.57,z:-6.59},
+ {id:'playground',code:'06',name:'PARQUINHO',meta:'Pegadas · balanço',x:-6,z:-2},
+ {id:'heating',code:'07',name:'SALA DE AQUECIMENTO',meta:'Canecas · bilhete de Orlova',x:-37.6,z:12.5},
+ {id:'booth',code:'08',name:'GUARITA DO VIGIA',meta:'Livro · telefone · terminal CRT',x:-8,z:22},
+ {id:'apartment47',code:'09',name:'APARTAMENTO 47',meta:'Entrada 4 · quarto de Anya',x:-16,z:39}
+];
+function taskGuidance(task){return TASK_GUIDANCE[task?.id]||{place:'BLOCO 17',object:'OBJETIVO DA RONDA',mapId:null}}
 function auditTaskMarkers(){
  const report={checked:0,issues:[]};
  for(const round of ROUND_DATA)for(const task of round.tasks){report.checked++;const r=.38;for(const [a,b,c,d] of AABB){if(task.x>a-r&&task.x<b+r&&task.z>c-r&&task.z<d+r){report.issues.push({round:round.title,task:task.id,reason:'marcador sobre volume sólido'});break}}}
@@ -1818,10 +1917,26 @@ function endingCallNarrative(){
 
 const journalEntries=[],inventory=['Lanterna','Molho de chaves','Livro de ocorrências'];
 let currentRound=0,taskIndex=0,done=0,finalTaskComplete=false,pendingRoundAdvance=false,roundReturnPending=false,apartmentDoorTaskDone=false,tapePlayed=false,gateChecked=false,phoneRang=false;
-const storyMarker=new THREE.Group();const markerRing=new THREE.Mesh(new THREE.RingGeometry(.22,.28,20),new THREE.MeshBasicMaterial({color:0xb28a55,transparent:true,opacity:.18,side:THREE.DoubleSide}));markerRing.rotation.x=-Math.PI/2;markerRing.position.y=.010;storyMarker.add(markerRing);scene.add(storyMarker);storyMarker.visible=false;
+const storyMarker=new THREE.Group();
+const markerGold=Mat(0xb28a55,{metalness:.18,roughness:.72}),markerDark=Mat(0x29332f,{roughness:.92});
+const markerRing=new THREE.Mesh(new THREE.RingGeometry(.25,.32,16),new THREE.MeshBasicMaterial({color:0xb28a55,transparent:true,opacity:.48,side:THREE.DoubleSide}));markerRing.rotation.x=-Math.PI/2;markerRing.position.y=.018;storyMarker.add(markerRing);
+const markerFoot=new THREE.Mesh(new THREE.CylinderGeometry(.12,.17,.055,8),markerDark);markerFoot.position.y=.045;storyMarker.add(markerFoot);
+const markerStem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.028,.92,6),new THREE.MeshBasicMaterial({color:0x9b8158,transparent:true,opacity:.78}));markerStem.position.y=.53;storyMarker.add(markerStem);
+const markerTip=new THREE.Mesh(new THREE.ConeGeometry(.145,.22,4),new THREE.MeshBasicMaterial({color:0xc5a36a,transparent:true,opacity:.92}));markerTip.rotation.z=Math.PI;markerTip.position.y=1.16;storyMarker.add(markerTip);
+const missionMarkerCanvas=document.createElement('canvas');missionMarkerCanvas.width=384;missionMarkerCanvas.height=128;const missionMarkerCtx=missionMarkerCanvas.getContext('2d');
+function paintMissionMarker(line1,line2){missionMarkerCtx.fillStyle='#202a27';missionMarkerCtx.fillRect(0,0,384,128);missionMarkerCtx.strokeStyle='#b7a37a';missionMarkerCtx.lineWidth=5;missionMarkerCtx.strokeRect(4,4,376,120);missionMarkerCtx.textAlign='center';missionMarkerCtx.textBaseline='middle';missionMarkerCtx.fillStyle='#c4ad7c';missionMarkerCtx.font='bold 20px monospace';missionMarkerCtx.fillText(String(line1).slice(0,30),192,37);missionMarkerCtx.fillStyle='#e0d5ba';let fs=27;missionMarkerCtx.font=`bold ${fs}px monospace`;while(missionMarkerCtx.measureText(String(line2).toUpperCase()).width>344&&fs>13){fs--;missionMarkerCtx.font=`bold ${fs}px monospace`}missionMarkerCtx.fillText(String(line2).toUpperCase(),192,84);missionMarkerTexture.needsUpdate=true}
+const missionMarkerTexture=new THREE.CanvasTexture(missionMarkerCanvas);
+const markerLabelGroup=new THREE.Group();markerLabelGroup.position.set(0,1.43,0);storyMarker.add(markerLabelGroup);
+const markerLabelBack=new THREE.Mesh(new THREE.BoxGeometry(1.18,.40,.06),markerDark);markerLabelGroup.add(markerLabelBack);
+const markerLabelFace=new THREE.Mesh(new THREE.PlaneGeometry(1.10,.32),new THREE.MeshBasicMaterial({map:missionMarkerTexture,side:THREE.DoubleSide}));markerLabelFace.position.z=.034;markerLabelGroup.add(markerLabelFace);
+// Marcador físico removido: orientação permanece no HUD e no mapa (K).
+storyMarker.visible=false;
+let objectiveTargetX=-8,objectiveTargetZ=21.6,objectiveMapId='booth',objectiveDistanceCache='';
+function refreshObjectiveDistance(force=false){if(!storyMarker.visible)return;const dx=objectiveTargetX-P.x,dz=objectiveTargetZ-P.z,dist=Math.round(Math.hypot(dx,dz)),bearing=(Math.atan2(dx,-dz)*180/Math.PI+360)%360,dir=['N','NE','E','SE','S','SO','O','NO'][Math.round(bearing/45)%8],value=`ALVO · ${dist} m · ${dir}`;if(force||value!==objectiveDistanceCache){$('objectiveDistance').textContent=value;objectiveDistanceCache=value}}
+
 function guardPrintedName(){const value=($('guardName')?.value||'').trim().slice(0,24);return (value||'NOVO VIGIA').toLocaleUpperCase('pt-BR')}
 function drawLogPage(dateLine,includeOldWarning=false){
- const c=logPageCanvas.getContext('2d');c.fillStyle='#c8bea5';c.fillRect(0,0,512,384);c.fillStyle='#373a33';c.font='bold 22px serif';c.fillText('LIVRO DO VIGIA',25,40);c.font='17px serif';c.fillText(dateLine,25,73);c.strokeStyle='#817866';c.lineWidth=1;for(let y=112;y<350;y+=34){c.beginPath();c.moveTo(24,y);c.lineTo(488,y);c.stroke()}
+ const c=logPageCanvas.getContext('2d');c.fillStyle='#c8bea5';c.fillRect(0,0,512,384);c.fillStyle='#373a33';c.font='bold 21px monospace';c.fillText('LIVRO DE OCORRÊNCIAS',25,40);c.font='16px serif';c.fillText(dateLine,25,73);c.strokeStyle='#817866';c.lineWidth=1;for(let y=112;y<350;y+=34){c.beginPath();c.moveTo(24,y);c.lineTo(488,y);c.stroke()}
  if(includeOldWarning){c.fillStyle='#3c4543';c.font='italic 20px serif';c.fillText('Não deixar crianças',28,145);c.fillText('no pátio após as 22h.',28,179);c.font='italic 13px serif';c.fillText('M.P. · conferir portão antes da última ronda',28,216)}
  logPageTexture.needsUpdate=true;
 }
@@ -1927,7 +2042,7 @@ async function renderMenuLoadSlots(containerId='menuPanel'){
 async function startFromPauseMenu(){if(!confirm('Voltar ao menu principal? O progresso não salvo será perdido. Deseja continuar?'))return;await autoSave();$('pauseUI').style.display='none';$('menu').style.display='flex';$('menuPanel').style.display='none';state='menu';gameAudioPaused=true;applyAudioMix();refreshMainMenu()}
 let debugSceneStats={meshes:0,casters:0,receivers:0,lights:0},debugSceneScanAt=0;
 function scanDebugSceneStats(){const stats={meshes:0,casters:0,receivers:0,lights:0};for(const root of [scene,viewScene])root.traverse(o=>{if(o.isMesh){stats.meshes++;if(o.castShadow)stats.casters++;if(o.receiveShadow)stats.receivers++;}if(o.isLight)stats.lights++;});debugSceneStats=stats;debugSceneScanAt=performance.now();}
-function updateDebugHUD(){if(!debugVisible)return;const now=performance.now();if(now-debugSceneScanAt>2500)scanDebugSceneStats();const info=renderer.info,mem=performance.memory?.usedJSHeapSize?Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':'indisponível',gpuState=gpuDiagnostics.software===true?'SOFTWARE / SWIFTSHADER':gpuDiagnostics.software===false?'hardware provável':'não identificado',gpuName=gpuDiagnostics.renderer.length>42?gpuDiagnostics.renderer.slice(0,39)+'…':gpuDiagnostics.renderer;$('debugHUD').textContent=`DIAGNÓSTICO DVOR · V11.36\nFPS REAL (suavizado): ${debugFps.toFixed(1)}\nFRAME JS: ${lastFrameMs.toFixed(2)} ms\nLÓGICA: ${lastLogicMs.toFixed(2)} ms\nRENDER CPU: ${lastRenderMs.toFixed(2)} ms\nDRAW CALLS: ${info.render.calls}\nTRIÂNGULOS: ${info.render.triangles}\nMESHES: ${debugSceneStats.meshes} · CAST/RECEIVE: ${debugSceneStats.casters}/${debugSceneStats.receivers}\nGEOMETRIAS: ${info.memory.geometries} · TEXTURAS: ${info.memory.textures}\nMEMÓRIA JS: ${mem}\nPIXEL RATIO: ${renderer.getPixelRatio().toFixed(2)} · WEBGL${gpuDiagnostics.webgl2?'2':'1'}\nGPU: ${gpuName}\nGPU STATUS: ${gpuState} · MAX TEX: ${gpuDiagnostics.maxTextureSize}\nPERFIL: ${settings.graphics.preset} / SOMBRAS ${settings.graphics.shadows}\nESTADO: ${state}` }
+function updateDebugHUD(){if(!debugVisible)return;const now=performance.now();if(now-debugSceneScanAt>2500)scanDebugSceneStats();const info=renderer.info,mem=performance.memory?.usedJSHeapSize?Math.round(performance.memory.usedJSHeapSize/1048576)+' MB':'indisponível',gpuState=gpuDiagnostics.software===true?'SOFTWARE / SWIFTSHADER':gpuDiagnostics.software===false?'hardware provável':'não identificado',gpuName=gpuDiagnostics.renderer.length>42?gpuDiagnostics.renderer.slice(0,39)+'…':gpuDiagnostics.renderer;$('debugHUD').textContent=`DIAGNÓSTICO DVOR · V11.37\nFPS REAL (suavizado): ${debugFps.toFixed(1)}\nFRAME JS: ${lastFrameMs.toFixed(2)} ms\nLÓGICA: ${lastLogicMs.toFixed(2)} ms\nRENDER CPU: ${lastRenderMs.toFixed(2)} ms\nDRAW CALLS: ${info.render.calls}\nTRIÂNGULOS: ${info.render.triangles}\nMESHES: ${debugSceneStats.meshes} · CAST/RECEIVE: ${debugSceneStats.casters}/${debugSceneStats.receivers}\nGEOMETRIAS: ${info.memory.geometries} · TEXTURAS: ${info.memory.textures}\nMEMÓRIA JS: ${mem}\nPIXEL RATIO: ${renderer.getPixelRatio().toFixed(2)} · WEBGL${gpuDiagnostics.webgl2?'2':'1'}\nGPU: ${gpuName}\nGPU STATUS: ${gpuState} · MAX TEX: ${gpuDiagnostics.maxTextureSize}\nPERFIL: ${settings.graphics.preset} / SOMBRAS ${settings.graphics.shadows}\nESTADO: ${state}` }
 
 
 let pauseReturnState=null,debugFps=0,lastRenderMs=0,lastLogicMs=0,lastFrameMs=0,manualVisible=false,manualReturnState=null,manualWasLocked=false;
@@ -2138,52 +2253,57 @@ ${escapeArchiveText(e.text)}</section>`).join(''):'<div class="crtText">NENHUMA 
 async function handleComputerAction(action){if(action==='exit'){closeComputer();return}if(action==='back'){renderComputerHome();return}if(action==='save'||action==='load'){await renderComputerSlots(action);return}if(action==='archive'){renderComputerArchive();return}if(action==='casefile'){renderComputerCasefile();return}if(action==='casefileReview'){recordCasefileReview();return}if(action==='timeline'){renderComputerTimeline();return}if(action==='timelineReview'){recordTimelineReview();return}if(action==='map'){closeComputer();openMap();return}if(action==='new'){if(window.confirm('Começar uma nova noite? O progresso atual só será preservado se já estiver salvo.')){$('computerUI').style.display='none';computerVisible=false;state='play';reset();journalAdd('Anotação antiga · livro da guarita','Não deixe as crianças brincarem no pátio depois das 22h. — M.P.\nSe não viu partir, não registre mudança.');showNote('INÍCIO DO EXPEDIENTE · 23H40','Você assume a guarita do Bloco 17. O antigo vigia, Mikhail Petrov, deixou o livro aberto numa página de 1981. Confira o portão, a correspondência e a sala de energia. Registre somente o que puder confirmar.');await autoSave()}return}}
 $('pcContent').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(b)handleComputerAction(b.dataset.pc).catch(err=>{console.error('[ДВОР] Ação do terminal falhou:',err);showToast('ERRO NO TERMINAL. TENTE NOVAMENTE.')})});
 $('computerUI').addEventListener('pointerdown',e=>{if(e.target===$('computerUI'))closeComputer()});
+function renderMapDetails(){
+ const taskBox=$('mapTaskList'),placeBox=$('mapPlaceList');if(!taskBox||!placeBox)return;
+ const task= currentTask(),guidance=taskGuidance(task),taskRows=ROUND_DATA[currentRound].tasks;
+ const taskKey=`${currentRound}|${taskIndex}|${roundReturnPending}|${finalTaskComplete}`;
+ if(taskBox.dataset.cache!==taskKey){taskBox.replaceChildren();
+  taskRows.forEach((item,i)=>{const row=document.createElement('div');row.className='mapTaskRow'+(i<taskIndex?' done':i===taskIndex&&!roundReturnPending?' current':'');
+   const code=document.createElement('span');code.className='mapTaskCode';code.textContent=String(i+1).padStart(2,'0');
+   const nameWrap=document.createElement('div'),name=document.createElement('div'),area=document.createElement('div');name.className='mapTaskName';name.textContent=item.title;area.className='mapTaskArea';area.textContent=taskGuidance(item).place;nameWrap.append(name,area);
+   const state=document.createElement('span');state.className='mapTaskState';state.textContent=i<taskIndex?'FEITO':i===taskIndex&&!roundReturnPending?'ATUAL':'PENDENTE';row.append(code,nameWrap,state);taskBox.append(row);
+  });
+  if(roundReturnPending||finalTaskComplete){const row=document.createElement('div');row.className='mapTaskRow current';const code=document.createElement('span');code.className='mapTaskCode';code.textContent='↩';const info=document.createElement('div'),name=document.createElement('div'),area=document.createElement('div');name.className='mapTaskName';name.textContent='RETORNO À GUARITA';area.className='mapTaskArea';area.textContent='Livro de ocorrências / telefone';info.append(name,area);const state=document.createElement('span');state.className='mapTaskState';state.textContent='ATUAL';row.append(code,info,state);taskBox.append(row)}
+  taskBox.dataset.cache=taskKey;
+ }
+ const placeKey=`${objectiveMapId}|${currentRound}|${taskIndex}`;
+ if(placeBox.dataset.cache!==placeKey){placeBox.replaceChildren();MAP_PLACES.forEach(place=>{const row=document.createElement('div');row.className='mapPlaceRow'+(place.id===objectiveMapId?' currentPlace':'');
+   const code=document.createElement('span');code.className='mapPlaceCode';code.textContent=place.code;
+   const nameWrap=document.createElement('div'),name=document.createElement('div'),meta=document.createElement('div');name.className='mapTaskName';name.textContent=place.name;meta.className='mapPlaceMeta';meta.textContent=place.meta;nameWrap.append(name,meta);
+   const state=document.createElement('span');state.className='mapTaskState';state.textContent=place.id===objectiveMapId?'ALVO':'LOCAL';row.append(code,nameWrap,state);placeBox.append(row);
+  });placeBox.dataset.cache=placeKey;
+ }
+}
+let lastMapDrawSignature='';
 function drawMap(){
- const cv=$('mapCanvas'),ctx=cv.getContext('2d');if(!cv||!ctx)return;
- const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
- // Planta de arquivo: paleta de papel, moldura dupla e grelha técnica discreta.
- ctx.fillStyle='#c6bea8';ctx.fillRect(0,0,W,H);
- ctx.strokeStyle='#8d8674';ctx.lineWidth=1;ctx.globalAlpha=.36;
- for(let x=30;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,56);ctx.lineTo(x,H-44);ctx.stroke()}
- for(let y=60;y<H-44;y+=30){ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(W-30,y);ctx.stroke()}
- ctx.globalAlpha=1;
+ const cv=$('mapCanvas');if(!cv)return;const ctx=cv.getContext('2d');if(!ctx)return;
+ const W=cv.width,H=cv.height;
+ const mapSignature=[Math.round(P.x*5),Math.round(P.z*5),timeString(),currentRound,taskIndex,objectiveMapId,roundReturnPending?1:0,finalTaskComplete?1:0,Math.round(objectiveTargetX*10),Math.round(objectiveTargetZ*10),W,H].join('|');
+ if(mapSignature===lastMapDrawSignature)return;
+ lastMapDrawSignature=mapSignature;
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#c6bea8';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#8d8674';ctx.lineWidth=1;ctx.globalAlpha=.34;
+ for(let x=30;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,56);ctx.lineTo(x,H-44);ctx.stroke()}for(let y=60;y<H-44;y+=30){ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(W-30,y);ctx.stroke()}ctx.globalAlpha=1;
  ctx.strokeStyle='#514d41';ctx.lineWidth=2;ctx.strokeRect(8,8,W-16,H-16);ctx.strokeRect(14,14,W-28,H-28);
- ctx.fillStyle='#34372f';ctx.textAlign='left';ctx.font='bold 13px monospace';ctx.fillText('ПЛАН ЖИЛОГО КВАРТАЛА · ЛИСТ 17',26,34);
- ctx.font='10px monospace';ctx.fillStyle='#656253';ctx.fillText('ZARECHENSK  /  14.02.1994  /  SERVIÇOS HABITACIONAIS',26,48);
- ctx.textAlign='right';ctx.fillStyle='#6d4036';ctx.font='bold 11px monospace';ctx.fillText('CÓPIA DO VIGIA · 06',W-28,34);
+ ctx.fillStyle='#34372f';ctx.textAlign='left';ctx.font='bold 13px monospace';ctx.fillText('ПЛАН ЖИЛОГО КВАРТАЛА · ЛИСТ 17',26,34);ctx.font='10px monospace';ctx.fillStyle='#656253';ctx.fillText('ZARECHENSK / 14.02.1994 / PLANTA DE ORIENTAÇÃO DO VIGIA',26,48);
+ ctx.textAlign='right';ctx.fillStyle='#6d4036';ctx.font='bold 11px monospace';ctx.fillText('CÓPIA 06 · BLOCO 17',W-28,34);
  const X=x=>W/2+x*6.05,Y=z=>H/2+z*6.05;
- // Limite do conjunto e áreas de circulação, sem alterar a posição dos edifícios.
  ctx.save();ctx.setLineDash([7,5]);ctx.strokeStyle='#7e7867';ctx.lineWidth=1.5;ctx.strokeRect(X(-49),Y(-49),98*6.05,98*6.05);ctx.restore();
  ctx.lineCap='square';ctx.strokeStyle='#8d8979';ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(X(-8),Y(22));ctx.lineTo(X(-10),Y(5));ctx.lineTo(X(-10),Y(-2));ctx.lineTo(X(-26),Y(-18));ctx.stroke();
- // Acesso do lado do arquivo e conexão entre os edifícios.
  ctx.strokeStyle='#a39a83';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(X(42),Y(-8.5));ctx.lineTo(X(25),Y(-8));ctx.lineTo(X(8),Y(-4));ctx.stroke();
  ctx.strokeStyle='#aaa18a';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(X(-36),Y(12.5));ctx.lineTo(X(-25),Y(9));ctx.lineTo(X(-10),Y(5));ctx.stroke();
- function building(x,z,w,d,label){
-  const px=X(x-w/2),py=Y(z-d/2),pw=w*6.05,ph=d*6.05;
-  ctx.fillStyle='#59615d';ctx.fillRect(px,py,pw,ph);ctx.strokeStyle='#303834';ctx.lineWidth=4;ctx.strokeRect(px,py,pw,ph);
-  ctx.strokeStyle='#8c9187';ctx.lineWidth=1;ctx.strokeRect(px+5,py+5,pw-10,ph-10);
-  ctx.fillStyle='#d3cbb6';ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillText(label,X(x),Y(z)+5);
- }
+ function building(x,z,w,d,label){const px=X(x-w/2),py=Y(z-d/2),pw=w*6.05,ph=d*6.05;ctx.fillStyle='#59615d';ctx.fillRect(px,py,pw,ph);ctx.strokeStyle='#303834';ctx.lineWidth=4;ctx.strokeRect(px,py,pw,ph);ctx.strokeStyle='#8c9187';ctx.lineWidth=1;ctx.strokeRect(px+5,py+5,pw-10,ph-10);ctx.fillStyle='#d3cbb6';ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillText(label,X(x),Y(z)+5)}
  building(0,-40,46,12,'BLOCO 1');building(0,40,46,12,'BLOCO 17');building(42,0,12,46,'BLOCO 3');building(-42,0,12,46,'BLOCO 2');
- // Ala térrea do apartamento 47 preservada na coordenada registrada no cenário.
- ctx.fillStyle='#87775b';ctx.fillRect(X(-21),Y(34),10*6.05,10.8*6.05);ctx.strokeStyle='#493f32';ctx.lineWidth=3;ctx.strokeRect(X(-21),Y(34),10*6.05,10.8*6.05);
- ctx.fillStyle='#e0d4b8';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText('47',X(-16),Y(39));
- // Acesso norte, folha e retornos de cerca conforme o traçado presente no cenário.
- ctx.strokeStyle='#343b38';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(X(-35.6),Y(-23));ctx.lineTo(X(-18.4),Y(-23));ctx.lineTo(X(-22.84),Y(-33.85));ctx.stroke();
- ctx.strokeStyle='#87765a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(-29.4),Y(-23));ctx.lineTo(X(-24.6),Y(-23));ctx.stroke();
- // Pátio central: marcas de caminhos, não paredes ou novas passagens.
- ctx.strokeStyle='#a49a82';ctx.lineWidth=3;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(X(-8),Y(22));ctx.lineTo(X(-6),Y(2));ctx.lineTo(X(-6),Y(-2));ctx.stroke();ctx.setLineDash([]);
- ctx.fillStyle='#777565';ctx.font='italic 12px serif';ctx.textAlign='center';ctx.fillText('PÁTIO INTERNO',X(8),Y(12));
- function pin(x,z,color,label,r=7){ctx.beginPath();ctx.arc(X(x),Y(z),r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#f0e8d4';ctx.lineWidth=2;ctx.stroke();if(label){ctx.fillStyle='#3c3c34';ctx.font='10px monospace';ctx.textAlign='left';ctx.fillText(label,X(x)+9,Y(z)-7)}}
- pin(-8,22,'#8b765a','GUARITA',8);pin(-6,-2,'#857c5e','PARQUINHO',7);pin(42,-8.5,'#857c5e','ENTRADA 3 / ARQUIVO',7);pin(-36,12.5,'#857c5e','AQUECIMENTO',7);pin(30,-30,'#857c5e','SALA DE ENERGIA',7);pin(-16,39,'#857c5e','APTO. 47',7);
- const task=currentTask();if(task)pin(task.x,task.z,'#b7894d','OBJETIVO',8);pin(P.x,P.z,'#9b433a','VOCÊ',8);
- // Norte e escala gráfica. A escala continua declarada como aproximada.
- ctx.fillStyle='#34372f';ctx.textAlign='left';ctx.font='bold 14px monospace';ctx.fillText('N ↑',18,78);
- ctx.strokeStyle='#4b4c42';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(28,H-61);ctx.lineTo(88,H-61);ctx.stroke();ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(28,H-67);ctx.lineTo(28,H-55);ctx.moveTo(58,H-67);ctx.lineTo(58,H-55);ctx.moveTo(88,H-67);ctx.lineTo(88,H-55);ctx.stroke();
- ctx.font='10px monospace';ctx.fillStyle='#4b4c42';ctx.fillText('ESCALA APROX. · 0—5—10 m',100,H-57);
- ctx.textAlign='right';ctx.fillText(timeString()+' · RONDA '+(currentRound+1)+'/5',W-26,H-57);
- ctx.textAlign='left';ctx.font='9px monospace';ctx.fillStyle='#6d695b';ctx.fillText('NOTA: PLANTA ESQUEMÁTICA DE REFERÊNCIA · NÃO SUBSTITUI O LIVRO DE OCORRÊNCIAS',26,H-28);
-}function openMap(){if(state!=='play')return;mapVisible=true;state='map';$('mapUI').style.display='flex';drawMap();if(document.pointerLockElement)document.exitPointerLock?.()}
+ ctx.fillStyle='#87775b';ctx.fillRect(X(-21),Y(34),10*6.05,10.8*6.05);ctx.strokeStyle='#493f32';ctx.lineWidth=3;ctx.strokeRect(X(-21),Y(34),10*6.05,10.8*6.05);ctx.fillStyle='#e0d4b8';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText('47',X(-16),Y(39));
+ ctx.strokeStyle='#343b38';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(X(-35.6),Y(-23));ctx.lineTo(X(-18.4),Y(-23));ctx.lineTo(X(-22.84),Y(-33.85));ctx.stroke();ctx.strokeStyle='#87765a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(-29.4),Y(-23));ctx.lineTo(X(-24.6),Y(-23));ctx.stroke();
+ ctx.strokeStyle='#a49a82';ctx.lineWidth=3;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(X(-8),Y(22));ctx.lineTo(X(-6),Y(2));ctx.lineTo(X(-6),Y(-2));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#777565';ctx.font='italic 12px serif';ctx.textAlign='center';ctx.fillText('PÁTIO INTERNO',X(8),Y(12));
+ // POIs numerados correspondem à lista de identificação logo abaixo da planta.
+ MAP_PLACES.forEach(place=>{const px=X(place.x),py=Y(place.z),active=place.id===objectiveMapId;ctx.beginPath();ctx.arc(px,py,active?10:7,0,Math.PI*2);ctx.fillStyle=active?'#b5894f':'#7d785f';ctx.fill();ctx.strokeStyle='#f1e8d2';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f1e8d2';ctx.font='bold 8px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(place.code,px,py+.5)});ctx.textBaseline='alphabetic';
+ const task=currentTask();if(roundReturnPending||finalTaskComplete){ctx.beginPath();ctx.arc(X(objectiveTargetX),Y(objectiveTargetZ),13,0,Math.PI*2);ctx.strokeStyle='#a45b42';ctx.lineWidth=3;ctx.stroke()}else if(task){ctx.beginPath();ctx.arc(X(task.x),Y(task.z),14,0,Math.PI*2);ctx.strokeStyle='#d0a15d';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.moveTo(X(task.x)-8,Y(task.z));ctx.lineTo(X(task.x)+8,Y(task.z));ctx.moveTo(X(task.x),Y(task.z)-8);ctx.lineTo(X(task.x),Y(task.z)+8);ctx.stroke()}
+ ctx.beginPath();ctx.arc(X(P.x),Y(P.z),8,0,Math.PI*2);ctx.fillStyle='#9b433a';ctx.fill();ctx.strokeStyle='#f1e8d2';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#563c35';ctx.font='bold 10px monospace';ctx.textAlign='left';ctx.fillText('VOCÊ',X(P.x)+12,Y(P.z)-8);
+ ctx.fillStyle='#34372f';ctx.textAlign='left';ctx.font='bold 14px monospace';ctx.fillText('N ↑',18,78);ctx.strokeStyle='#4b4c42';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(28,H-61);ctx.lineTo(88,H-61);ctx.stroke();ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(28,H-67);ctx.lineTo(28,H-55);ctx.moveTo(58,H-67);ctx.lineTo(58,H-55);ctx.moveTo(88,H-67);ctx.lineTo(88,H-55);ctx.stroke();ctx.font='10px monospace';ctx.fillStyle='#4b4c42';ctx.fillText('ESCALA APROX. · 0—5—10 m',100,H-57);ctx.textAlign='right';ctx.fillText(timeString()+' · RONDA '+(currentRound+1)+'/5',W-26,H-57);ctx.textAlign='left';ctx.font='9px monospace';ctx.fillStyle='#6d695b';ctx.fillText('PLANTA ESQUEMÁTICA · USE OS NÚMEROS PARA IDENTIFICAR OS DESTINOS',26,H-28);
+ renderMapDetails();
+}function openMap(){if(state!=='play')return;mapVisible=true;state='map';$('mapUI').style.display='flex';drawMap();renderMapDetails();if(document.pointerLockElement)document.exitPointerLock?.()}
 function closeMap(){if(!mapVisible)return;mapVisible=false;$('mapUI').style.display='none';if(state==='map')state='play'}
 $('mapClose').addEventListener('click',closeMap);$('mapUI').addEventListener('pointerdown',e=>{if(e.target===$('mapUI'))closeMap()});
 function openWatch(){if(state!=='play')return;watchVisible=true;state='watch';$('watchUI').style.display='flex';updateWatch();if(document.pointerLockElement)document.exitPointerLock?.()}
@@ -2211,7 +2331,18 @@ function saveAutosafeOnMilestone(){if(state==='play'||state==='note')autoSave()}
 function currentTask(){return ROUND_DATA[currentRound]?.tasks[taskIndex]||null}
 function roundStartMinutes(r){return ROUND_DATA[r].start}
 function setClockForTask(completedCount){const rd=ROUND_DATA[currentRound],start=rd.start,end=rd.end<start?rd.end+1440:rd.end;clock=(start+(end-start)*(completedCount/rd.tasks.length))%1440;updateClock()}
-function updateObjective(){const rd=ROUND_DATA[currentRound],task=currentTask();$('rounds').textContent=`RONDA ${String(currentRound+1).padStart(2,'0')}/05`;$('objectiveTitle').textContent=rd.title;$('objectiveText').textContent=roundReturnPending?'RETORNE À GUARITA E ENTREGUE O REGISTRO.':task?`TAREFA ${taskIndex+1}/${rd.tasks.length} · ${task.title}`:(finalTaskComplete?'Retorne à guarita e atenda ao telefone.':'Ronda concluída.');if(roundReturnPending){storyMarker.position.set(-8,.005,21.6);storyMarker.visible=true}else if(task){storyMarker.position.set(task.x,.005,task.z);storyMarker.visible=true}else storyMarker.visible=false;renderJournal()}
+function updateObjective(){
+ const rd=ROUND_DATA[currentRound],task=currentTask();$('rounds').textContent=`RONDA ${String(currentRound+1).padStart(2,'0')}/05`;$('objectiveTitle').textContent=rd.title;
+ let info={place:'GUARITA DO VIGIA',object:'LIVRO DE OCORRÊNCIAS',mapId:'booth'},x=-8.28,z=22.88,taskLine='RETORNE À GUARITA E ENTREGUE O REGISTRO.';
+ if(roundReturnPending){info={place:'GUARITA DO VIGIA',object:'LIVRO DE OCORRÊNCIAS · BALCÃO DE SERVIÇO',mapId:'booth'};x=-8.28;z=22.88;}
+ else if(task){info=taskGuidance(task);x=task.x;z=task.z;taskLine=`TAREFA ${taskIndex+1}/${rd.tasks.length} · ${task.title}`;}
+ else if(finalTaskComplete){info={place:'GUARITA DO VIGIA',object:'TELEFONE FIXO DE BAQUELITE',mapId:'booth'};x=-7.66;z=22.88;taskLine='O TELEFONE TOCOU · VOLTE E ATENDA.';}
+ else{taskLine='RONDA CONCLUÍDA.';}
+ $('objectiveText').textContent=taskLine;$('objectivePlace').textContent=`LOCAL: ${info.place}`;$('objectiveTarget').textContent=`PROCURAR: ${info.object}`;
+ objectiveTargetX=x;objectiveTargetZ=z;objectiveMapId=info.mapId;objectiveDistanceCache='';
+ if(roundReturnPending||task||finalTaskComplete){let markerY=.005,markerScale=1;if(roundReturnPending||task?.id==='lastPage'){markerY=1.14;markerScale=.72}else if(task?.id==='watchman'){markerY=.93;markerScale=.78}storyMarker.position.set(x,markerY,z);storyMarker.scale.setScalar(markerScale);storyMarker.visible=true;const n=task?`${taskIndex+1}/${rd.tasks.length}`:finalTaskComplete?'FINAL':'RETORNO';paintMissionMarker(n,info.object);}else{storyMarker.visible=false;storyMarker.scale.setScalar(1)}
+ refreshObjectiveDistance(true);renderJournal();if(mapVisible)drawMap();
+}
 function beginNextRound(){pendingRoundAdvance=false;roundReturnPending=false;if(currentRound<4){currentRound++;taskIndex=0;const rd=ROUND_DATA[currentRound];clock=rd.start;updateClock();updateObjective();autoSave();showNote(rd.title,`HORÁRIO ${String(Math.floor(rd.start/60)%24).padStart(2,'0')}:${String(rd.start%60).padStart(2,'0')}\n\n${rd.subtitle}\n\n${rd.tasks[0].title}.`)}else{finalTaskComplete=true;updateObjective();autoSave()}}
 // Player state.
 const P=camera.position;P.set(-8,1.7,17);let yaw=0,pitch=0;const velocity=new THREE.Vector3(),keys={},joy={x:0,y:0};let state='menu',clock=23*60+40,walkPhase=0,stepDistance=0,typing=0,typedVisibleCount=0,fullText='',near=-2,ending=false,gameTime=0;
@@ -2220,11 +2351,11 @@ function updateClock(){ $('clock').textContent=timeString();$('tape').innerHTML=
 function showNote(title,text){$('noteTitle').textContent=title;$('noteText').textContent='';$('noteText').scrollTop=0;fullText=text;typing=0;typedVisibleCount=0;$('note').style.display='flex';state='note';$('noteText').tabIndex=0;requestAnimationFrame(()=>{$('noteText').scrollTop=0})}
 function closeNote(){if(typing<fullText.length){typing=fullText.length;typedVisibleCount=fullText.length;$('noteText').textContent=fullText;$('noteText').scrollTop=$('noteText').scrollHeight;return}$('note').style.display='none';if(ending){state='end';endingChoice=null;$('endingChoices').style.display='grid';$('endingResult').style.display='none';$('endingResult').textContent='';$('restart').style.display='none';$('endingPrompt').textContent='A ficha está aberta. Pela primeira vez, o livro permite duas classificações para a mesma noite. O que você escreverá?';$('endcard').style.display='flex';document.exitPointerLock?.()}else if(pendingRoundAdvance){roundReturnPending=true;state='play';updateObjective()}else state='play'}
 $('note').addEventListener('pointerdown',e=>{e.preventDefault();closeNote()});
-function radioInterference(duration=1.05){if(playSpatialAudio('radio_static',-8,22,.62,90))return;if(!AC||!noiseBuffer||muted)return;const src=AC.createBufferSource(),filter=AC.createBiquadFilter(),gain=AC.createGain(),t=AC.currentTime;src.buffer=noiseBuffer;src.loop=true;filter.type='bandpass';filter.frequency.value=720;filter.Q.value=.65;gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.055,t+.035);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);src.connect(filter);filter.connect(gain);gain.connect(audioBus('signals'));src.start(t);src.stop(t+duration+.03)}
+function radioInterference(duration=1.05){if(playSpatialAudio('radio_static',-8,22,.46,90))return;if(!AC||!noiseBuffer||muted)return;const src=AC.createBufferSource(),filter=AC.createBiquadFilter(),gain=AC.createGain(),t=AC.currentTime;src.buffer=noiseBuffer;src.loop=true;filter.type='bandpass';filter.frequency.value=640;filter.Q.value=1.05;gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.025,t+.035);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);src.connect(filter);filter.connect(gain);gain.connect(audioBus('signals'));src.start(t);src.stop(t+duration+.03)}
 function playElenaTape(){
  tapePlayed=true;
  // A fita reproduz apenas hiss analógico curto. As falas permanecem como texto no registro; nenhuma voz sintetizada é emitida.
- if(!playAudioClip('tape_hiss','effects',.62)&&AC&&!muted&&noiseBuffer){const t=AC.currentTime,src=AC.createBufferSource(),filter=AC.createBiquadFilter(),gain=AC.createGain();src.buffer=noiseBuffer;filter.type='bandpass';filter.frequency.value=1450;filter.Q.value=.55;gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.045,t+.08);gain.gain.exponentialRampToValueAtTime(.0001,t+2.25);src.connect(filter);filter.connect(gain);gain.connect(audioBus('effects'));src.start(t,.4,2.3)}
+ if(!playAudioClip('tape_hiss','effects',.38)&&AC&&!muted&&noiseBuffer){const t=AC.currentTime,src=AC.createBufferSource(),filter=AC.createBiquadFilter(),gain=AC.createGain();src.buffer=noiseBuffer;filter.type='bandpass';filter.frequency.value=1250;filter.Q.value=.95;gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.018,t+.08);gain.gain.exponentialRampToValueAtTime(.0001,t+2.25);src.connect(filter);filter.connect(gain);gain.connect(audioBus('effects'));src.start(t,.4,2.3)}
 }
 function applySwingFarewellVisual(withToy=false){
  if(swingPivot)swingPivot.rotation.set(0,0,0);
@@ -2243,11 +2374,11 @@ function applySwingFarewellVisual(withToy=false){
 }
 function completeCurrentTask(){const rd=ROUND_DATA[currentRound],task=currentTask();if(!task)return;
  if(task.requiresKey&&!inventory.includes('Chave do apartamento 47')){showNote('ENTRADA 4 · APARTAMENTO 47 TRANCADO','A fechadura não cede. A etiqueta está quase ilegível, mas você consegue distinguir o número 47. É necessário encontrar a chave no arquivo de moradores.');return}
- if(task.action==='openApartment'){apartmentUnlocked=true;apartmentDoorOpen=true;if(apartmentDoorPivot)apartmentDoorPivot.rotation.y=Math.PI/2;playSpatialAudio('door_creak',-16,33.98,.52,20);apartmentDoorTaskDone=true}
+ if(task.action==='openApartment'){apartmentUnlocked=true;apartmentDoorOpen=true;if(apartmentDoorPivot)apartmentDoorPivot.rotation.y=Math.PI/2;playSpatialAudio('door_creak',-16,33.98,.50,20);apartmentDoorTaskDone=true}
  if(task.action==='playTape')playElenaTape();
  if(task.id==='mail14')radioInterference(.85);
- if(task.id==='power'){radioInterference(.72);playSpatialAudio('crt_power_tick',30,-30,.38,22)}
- if(task.id==='orlova')playSpatialAudio('pipe_knock',-36,12.5,.36,22);
+ if(task.id==='power'){radioInterference(.72);playSpatialAudio('crt_power_tick',30,-30,.44,22)}
+ if(task.id==='orlova')playSpatialAudio('pipe_knock',-36,12.5,.44,22);
  if(task.id==='anya'){if(!childModelLoaded){$('assetstatus').textContent='ANYA · AGUARDANDO MODELO 3D';showNote('ANYA · MODELO NÃO DISPONÍVEL','A aparição não foi carregada. Verifique a conexão com a internet e tente novamente. A ocorrência permanece pendente; o jogo não registra uma aparição que o jogador não conseguiu ver.');return;}apparition.visible=true;entityState.shown=true;entityState.lookSeconds=0;}
  if(task.id==='archive'){addInventory('Chave do apartamento 47');addInventory('Ficha de Elena Sokolova')}
  if(task.id==='lastPage')revealPredatedLogPage();
@@ -2263,8 +2394,8 @@ function completeCurrentTask(){const rd=ROUND_DATA[currentRound],task=currentTas
  if(taskIndex>=rd.tasks.length){storyMarker.visible=false;if(currentRound<4){pendingRoundAdvance=true;showNote(rd.title+' · CONCLUÍDA',rd.transition);return}else{finalTaskComplete=true;ringGuardPhone();updateObjective();showNote(completedTitle,completedText+'\n\nO telefone toca na guarita. Volte para registrar o que encontrou.');return}}
  updateObjective();showNote(completedTitle,completedText);
 }
-function ringGuardPhone(){if(phoneRang)return;phoneRang=true;if(playSpatialAudio('telephone_ring',-7.7,22.5,.72,34))return;if(!AC||muted)return;const start=AC.currentTime;for(let pass=0;pass<3;pass++){for(const [offset,freq] of [[0,440],[.34,480]]){const osc=AC.createOscillator(),gain=AC.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start+pass*1.45+offset);gain.gain.linearRampToValueAtTime(.075,start+pass*1.45+offset+.025);gain.gain.setValueAtTime(.075,start+pass*1.45+offset+.19);gain.gain.exponentialRampToValueAtTime(.0001,start+pass*1.45+offset+.25);osc.connect(gain);gain.connect(audioBus('effects'));osc.start(start+pass*1.45+offset);osc.stop(start+pass*1.45+offset+.27)}}}
-function interact(){if(state==='note'){closeNote();return}if(state!=='play')return;if(near===-5){setBlock3DoorOpen(!block3DoorOpen);if(!playAudioClip('door_creak','effects',.48))soundClick(block3DoorOpen?610:390,.11,.075);showToast(block3DoorOpen?'PORTA DO BLOCO 3 ABERTA':'PORTA DO BLOCO 3 FECHADA',1500);return}if(near===-4){playAudioClip('crt_power_tick','effects',.32);openComputer();return}if(near===-3&&roundReturnPending){beginNextRound();return}if(near===-1){if(finalTaskComplete){ending=true;clock=6*60;updateClock();autoSave();showNote(END_NOTE[0],endingCallNarrative())}return}if(near>=0){completeCurrentTask();return}}
+function ringGuardPhone(){if(phoneRang)return;phoneRang=true;if(playSpatialAudio('telephone_ring',-7.7,22.5,.52,34))return;if(!AC||muted)return;const start=AC.currentTime;for(let pass=0;pass<3;pass++){for(const [offset,freq] of [[0,440],[.34,480]]){const osc=AC.createOscillator(),gain=AC.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start+pass*1.45+offset);gain.gain.linearRampToValueAtTime(.075,start+pass*1.45+offset+.025);gain.gain.setValueAtTime(.075,start+pass*1.45+offset+.19);gain.gain.exponentialRampToValueAtTime(.0001,start+pass*1.45+offset+.25);osc.connect(gain);gain.connect(audioBus('effects'));osc.start(start+pass*1.45+offset);osc.stop(start+pass*1.45+offset+.27)}}}
+function interact(){if(state==='note'){closeNote();return}if(state!=='play')return;if(near===-5){setBlock3DoorOpen(!block3DoorOpen);if(!playAudioClip('door_creak','effects',.38))soundClick(block3DoorOpen?610:390,.11,.075);showToast(block3DoorOpen?'PORTA DO BLOCO 3 ABERTA':'PORTA DO BLOCO 3 FECHADA',1500);return}if(near===-4){playAudioClip('crt_power_tick','effects',.32);openComputer();return}if(near===-3&&roundReturnPending){beginNextRound();return}if(near===-1){if(finalTaskComplete){ending=true;clock=6*60;updateClock();autoSave();showNote(END_NOTE[0],endingCallNarrative())}return}if(near>=0){completeCurrentTask();return}}
 
 const APARTMENT_DOOR_BLOCKER_AABB=[-16.96,-15.04,33.72,34.42],AABB_WITH_APARTMENT_DOOR=AABB.concat([APARTMENT_DOOR_BLOCKER_AABB]);
 function collide(radius){
@@ -2310,6 +2441,7 @@ function moveAndCollide(dx,dz,radius){
 // Menu principal e configurações (interfaces PT-BR; placas/diegese russa permanecem no cenário).
 function setupMainMenu(){
  $('menu').addEventListener('pointerdown',()=>{try{initAudio();if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});updateAudioScene(true)}catch(err){console.warn('[ДВОР ÁUDIO] Inicialização do menu indisponível.',err)}},{passive:true});
+ document.addEventListener('pointerdown',()=>{if(AC&&Object.keys(audioBuffers).length<Object.keys(AUDIO_FILES).length)loadAudioLibrary();if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});},{passive:true});
  const go=$('go');go.textContent='NOVO JOGO';
  const actions=document.createElement('div');actions.id='mainMenuActions';actions.className='mainMenuActions';
  actions.innerHTML='<button class="menuAction" id="menuContinue" disabled>CONTINUAR · VERIFICANDO</button><button class="menuAction" id="menuLoad">CARREGAR JOGO</button><button class="menuAction" id="menuSettings">CONFIGURAÇÕES</button><button class="menuAction" id="menuManual">MANUAL DE CONTROLES · F1</button><button class="menuAction" id="menuCredits">CRÉDITOS</button><button class="menuAction" id="menuExit">SAIR</button>';
@@ -2373,15 +2505,27 @@ const timer=new THREE.Clock(),grainCanvas=$('grain');let grainCtx=grainCanvas.ge
 function configureGrainBuffer(){const width=settings.graphics.effects==='low'?240:480,height=width*9/16;if(grainBufferSize===width&&grainData)return;if(grainCanvas.width!==width)grainCanvas.width=width;if(grainCanvas.height!==height)grainCanvas.height=height;grainCtx=grainCanvas.getContext('2d');grainData=grainCtx.createImageData(width,height);grainBufferSize=width;}
 configureGrainBuffer();
 let hasRenderedFrame=false,lastFrozenRenderState='';
-function loop(){requestAnimationFrame(loop);const debugFrameStart=debugVisible?performance.now():0,frameDelta=timer.getDelta(),rawDt=Math.min(frameDelta,.05),frozen=['menu','pause','computer','map','watch','end','manual'].includes(state),dt=frozen?0:rawDt,t=gameTime+dt;gameTime=t;if(AC&&audioLibraryReady)updateAudioScene(false);if(state==='play'){worldSessionSeconds+=dt;const rd=ROUND_DATA[currentRound],endAbs=rd.end<rd.start?rd.end+1440:rd.end,elapsed=(clock-rd.start+1440)%1440,nextElapsed=Math.min(endAbs-rd.start-.01,elapsed+dt*.50);clock=(rd.start+nextElapsed)%1440;if(Math.floor(clock)!==Math.floor((clock-dt*.50+1440)%1440))updateClock();}updateCompass();updateWatch();if(windowRadioSpeaker)windowRadioSpeaker.scale.setScalar(1+Math.sin(t*19)*.035);
+// Scratch vectors reused by the apparition's facing/visibility check (zero per-frame allocations).
+const apparitionToPlayerScratch=new THREE.Vector3(),playerForwardScratch=new THREE.Vector3();
+let gameLoopRaf=0;
+function loop(){if(document.hidden){gameLoopRaf=0;return;}gameLoopRaf=requestAnimationFrame(loop);const debugFrameStart=debugVisible?performance.now():0,frameDelta=timer.getDelta(),rawDt=Math.min(frameDelta,.05),frozen=['menu','pause','computer','map','watch','end','manual'].includes(state),dt=frozen?0:rawDt,t=gameTime+dt;gameTime=t;if(AC&&audioLibraryReady)updateAudioScene(false);
+ // Em menus/pausa/mapa já renderizados, o mundo e o relógio estão congelados: não recalcular transforms, partículas ou DOM a cada frame.
+ if(frozen&&hasRenderedFrame&&lastFrozenRenderState===state){
+  lastRenderMs=0;frames++;
+  if(debugVisible)lastLogicMs=performance.now()-debugFrameStart;
+  if(frames%20===0){debugFps=frameDelta>0?debugFps*.82+(1/frameDelta)*.18:debugFps;updateDebugHUD();}
+  if(debugVisible)lastFrameMs=performance.now()-debugFrameStart;
+  return;
+ }
+ if(state==='play'){worldSessionSeconds+=dt;const rd=ROUND_DATA[currentRound],endAbs=rd.end<rd.start?rd.end+1440:rd.end,elapsed=(clock-rd.start+1440)%1440,nextElapsed=Math.min(endAbs-rd.start-.01,elapsed+dt*.50);clock=(rd.start+nextElapsed)%1440;if(Math.floor(clock)!==Math.floor((clock-dt*.50+1440)%1440))updateClock();}updateCompass();updateWatch();if(storyMarker.visible){markerLabelGroup.rotation.y=Math.atan2(P.x-storyMarker.position.x,P.z-storyMarker.position.z);if(frames%8===0)refreshObjectiveDistance();markerRing.scale.setScalar(1+Math.sin(t*2.6)*.075)}if(windowRadioSpeaker)windowRadioSpeaker.scale.setScalar(1+Math.sin(t*19)*.035);
  if(state==='play'||state==='note'){
   if(keys.ArrowLeft)yaw+=1.7*settings.controls.turnSpeed*dt;if(keys.ArrowRight)yaw-=1.7*settings.controls.turnSpeed*dt;if(keys.ArrowUp)pitch=clamp(pitch+1.1*settings.controls.turnSpeed*dt,-1.25,1.25);if(keys.ArrowDown)pitch=clamp(pitch-1.1*settings.controls.turnSpeed*dt,-1.25,1.25);
   let ix=0,iz=0;if(state==='play'){ix=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joy.x;iz=(keys.KeyS?1:0)-(keys.KeyW?1:0)+joy.y}const mag=Math.hypot(ix,iz);if(mag>1){ix/=mag;iz/=mag}
   const sprint=keys.ShiftLeft||keys.ShiftRight,speed=(sprint?4.5:2.9)*Math.min(1,Math.hypot(ix,iz));const sn=Math.sin(yaw),cs=Math.cos(yaw);const tx=(ix*cs+iz*sn)*speed,tz=(-ix*sn+iz*cs)*speed,k=1-Math.exp(-9*dt);velocity.x+=(tx-velocity.x)*k;velocity.z+=(tz-velocity.z)*k;const moveX=velocity.x*dt,moveZ=velocity.z*dt;if(Math.abs(moveX)+Math.abs(moveZ)>.00005)moveAndCollide(moveX,moveZ,.43);
   const v=Math.hypot(velocity.x,velocity.z);walkPhase+=v*dt*2.2;stepDistance+=v*dt;if(stepDistance>1.12&&v>.4){footstep();stepDistance=0}P.y=1.7+Math.sin(walkPhase)*(settings.accessibility.reduceShake?.008:.025)*Math.min(1,v/2.3);camera.rotation.set(pitch,yaw,(settings.accessibility.reduceShake?0:Math.sin(walkPhase*.5)*.002*v),'YXZ');
   if(state==='note'&&typing<fullText.length){const nt=$('noteText'),wasAtBottom=nt.scrollHeight-nt.scrollTop-nt.clientHeight<28;typing=Math.min(fullText.length,typing+dt*34);const visibleChars=Math.floor(typing);nt.textContent=fullText.slice(0,visibleChars);if(wasAtBottom)nt.scrollTop=nt.scrollHeight;while(typedVisibleCount<visibleChars){const ch=fullText.charAt(typedVisibleCount++);typewriterTick(ch)}}
-  near=-2;if(state==='play'){if(roundReturnPending&&Math.hypot(P.x+8,P.z-21.6)<2.6)near=-3;else{const task=currentTask(),taskDistance=task?Math.hypot(P.x-task.x,P.z-task.z):Infinity,computerDistance=Math.hypot(P.x-computerWorld.x,P.z-computerWorld.z),doorDistance=Math.hypot(P.x-(block3DoorHingeX-.72),P.z-(block3DoorHingeZ+.55));if(finalTaskComplete&&!ending&&Math.hypot(P.x+8,P.z-21.0)<2.6)near=-1;else if(task&&taskDistance<(task.r||2.4))near=0;else if(block3EntryDoor&&doorDistance<2.05&&P.x<block3DoorHingeX+1.15)near=-5;else if(computerDistance<1.80&&P.x>-9.55&&P.x<-7.70&&P.z>20.55&&P.z<22.85)near=-4}}
-  const show=state==='play'&&near>-2;$('prompt').style.display=show?'block':'none';if(show)$('prompt').textContent=near===-1?'[ E ] ATENDER O TELEFONE':near===-3?'[ E ] ENTREGAR O REGISTRO':near===-4?'[ E ] USAR COMPUTADOR · F6':near===-5?(block3DoorOpen?'[ E ] FECHAR PORTA':'[ E ] ABRIR PORTA'):'[ E ] '+(currentTask()?.title||'INTERAGIR');$('act').style.opacity=show?1:.42;
+  near=-2;if(state==='play'){if(roundReturnPending&&Math.hypot(P.x+8.28,P.z-22.88)<2.2)near=-3;else{const task=currentTask(),taskDistance=task?Math.hypot(P.x-task.x,P.z-task.z):Infinity,computerDistance=Math.hypot(P.x-computerWorld.x,P.z-computerWorld.z),doorDistance=Math.hypot(P.x-(block3DoorHingeX-.72),P.z-(block3DoorHingeZ+.55));if(finalTaskComplete&&!ending&&Math.hypot(P.x+7.66,P.z-22.88)<2.2)near=-1;else if(task&&taskDistance<(task.r||2.4))near=0;else if(block3EntryDoor&&doorDistance<2.05&&P.x<block3DoorHingeX+1.15)near=-5;else if(computerDistance<1.80&&P.x>-9.55&&P.x<-7.70&&P.z>20.55&&P.z<22.85)near=-4}}
+  const show=state==='play'&&near>-2;$('prompt').style.display=show?'block':'none';if(show)$('prompt').textContent=near===-1?'[ E ] ATENDER O TELEFONE':near===-3?'[ E ] ENTREGAR O REGISTRO':near===-4?'[ E ] USAR COMPUTADOR · F6':near===-5?(block3DoorOpen?'[ E ] FECHAR PORTA':'[ E ] ABRIR PORTA'):'[ E ] EXAMINAR · '+taskGuidance(currentTask()).object;$('act').style.opacity=show?1:.42;
  }
  const flashTarget=flashlight?1:0;flashK+=(flashTarget-flashK)*Math.min(1,dt*16);let flicker=1;if(flashlight&&Math.random()<.003)flicker=rnd(.25,.7);spot.intensity=3.4*flashK*flicker;
  hand.position.set(.18+Math.sin(t*2)*.003,-.17-Math.abs(Math.sin(walkPhase))*.008,-.22);hand.rotation.set(-pitch*.08,-yaw*.0005,Math.sin(walkPhase*.5)*.005);
@@ -2390,10 +2534,10 @@ function loop(){requestAnimationFrame(loop);const debugFrameStart=debugVisible?p
  if(!frozen&&frames%85===0){lamps.forEach((l,i)=>{const isStoryLamp=i===0,unstable=isStoryLamp&&(Math.sin(t*37)>.92||Math.sin(t*3.1)>.97);l.intensity=unstable?.275:1.1});flickers.forEach(l=>{l.intensity=Math.random()<.08?.12:.55});}
  // Anya só aparece na terceira ronda, após a inspeção do balanço. Não surge automaticamente no início.
  if(!frozen){const entityDist=Math.hypot(P.x-apparition.position.x,P.z-apparition.position.z);
- if(apparition.visible){const targetYaw=Math.atan2(P.x-apparition.position.x,P.z-apparition.position.z),toEntity=new THREE.Vector3(apparition.position.x-P.x,0,apparition.position.z-P.z).normalize(),forward=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));if(!entityState.scareDone&&state==='play'&&entityDist<6.2&&forward.dot(toEntity)>.86){entityState.scareDone=true;entityState.scareTimer=0;journalAdd('Aparição no balanço','Ao observar o parquinho, você percebe que a menina vira lentamente o rosto em sua direção. Não há som repentino nem movimento brusco. Quando a luz permanece sobre ela, o assento fica vazio.');autoSave();}apparition.scale.setScalar(1);let yawDelta=targetYaw-entityState.yaw;yawDelta=Math.atan2(Math.sin(yawDelta),Math.cos(yawDelta));entityState.yaw+=yawDelta*Math.min(1,dt*.42);apparition.rotation.y=entityState.yaw;if(entityMixer)entityMixer.update(dt);if(entityDist<13&&state==='play'){if(flashlight&&forward.dot(toEntity)>.965){entityState.lookSeconds+=dt;if(entityState.lookSeconds>1.8){apparition.visible=false;entityState.fade=0;entityState.whispered=true}}else entityState.lookSeconds=Math.max(0,entityState.lookSeconds-dt*.5)}}
+ if(apparition.visible){const targetYaw=Math.atan2(P.x-apparition.position.x,P.z-apparition.position.z),toEntity=apparitionToPlayerScratch.set(apparition.position.x-P.x,0,apparition.position.z-P.z).normalize(),forward=playerForwardScratch.set(Math.sin(yaw),0,Math.cos(yaw));if(!entityState.scareDone&&state==='play'&&entityDist<6.2&&forward.dot(toEntity)>.86){entityState.scareDone=true;entityState.scareTimer=0;journalAdd('Aparição no balanço','Ao observar o parquinho, você percebe que a menina vira lentamente o rosto em sua direção. Não há som repentino nem movimento brusco. Quando a luz permanece sobre ela, o assento fica vazio.');autoSave();}apparition.scale.setScalar(1);let yawDelta=targetYaw-entityState.yaw;yawDelta=Math.atan2(Math.sin(yawDelta),Math.cos(yawDelta));entityState.yaw+=yawDelta*Math.min(1,dt*.42);apparition.rotation.y=entityState.yaw;if(entityMixer)entityMixer.update(dt);if(entityDist<13&&state==='play'){if(flashlight&&forward.dot(toEntity)>.965){entityState.lookSeconds+=dt;if(entityState.lookSeconds>1.8){apparition.visible=false;entityState.fade=0;entityState.whispered=true}}else entityState.lookSeconds=Math.max(0,entityState.lookSeconds-dt*.5)}}
  const swingActive=currentRound>=2;swingPivot.rotation.x=(swingActive?Math.sin(t*.78)*.075:0);swingPivot.rotation.z=0;if(swingActive&&t-lastSwingCreakAt>3.5&&Math.abs(Math.cos(t*.78))>.995){swingCreak();lastSwingCreakAt=t}
  if(importedSeesawPart){const seesawActive=currentRound>=2;importedSeesawPart.rotation.z=seesawActive?Math.sin(t*.62)*.055:0;}
- beacon.visible=Math.sin(t*2.3)>-.15;moon.position.set(P.x+25,35,P.z-20);moon.target.position.set(P.x,0,P.z);
+ beacon.visible=Math.sin(t*2.3)>-.15;if(moon.castShadow){moon.position.set(P.x+25,35,P.z-20);moon.target.position.set(P.x,0,P.z);}
  // Eventos ambientais discretos: cortina quase imóvel, passos distantes e um sussurro isolado.
  if(currentRound>=2&&clock>=92&&!curtainEventPlayed){curtainEventPlayed=true;/* A cortina se move quase imperceptivelmente; sem voz ou sussurro na entrada do apartamento 47. */}
  if(currentRound>=3&&clock>=174&&!stairFootstepEventPlayed){stairFootstepEventPlayed=true;positionalSignal(40,-8.5,118)}
@@ -2418,13 +2562,18 @@ function positionalSignal(x,z,frequency=190){if(playSpatialAudio('three_pulse_si
 window.__DVOR_STORAGE_AVAILABLE__=!!getSafeStorage();
 window.__DVOR_SAVE_DIAGNOSTICS__=()=>({localStorage:!!getSafeStorage(),indexedDB:!!window.indexedDB,persistent:persistentSaveAvailable,slots:Object.keys(memorySaveStore.slots||{})});
 window.__DVOR_SETTINGS_DIAGNOSTICS__=()=>({settings:JSON.parse(JSON.stringify(settings)),settingsKey:SETTINGS_KEY,renderer:renderer.info.render,geometry:renderer.info.memory.geometries,textures:renderer.info.memory.textures});
-window.__DVOR_PERFORMANCE_DIAGNOSTICS__=()=>({version:'V11.36',settings:JSON.parse(JSON.stringify(settings.graphics)),gpu:{...gpuDiagnostics},scene:debugSceneStats,renderer:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio()},shadowPolicy:{enabled:renderer.shadowMap.enabled,autoUpdate:renderer.shadowMap.autoUpdate,moon:moon.castShadow,flashlight:spot.castShadow}});
-window.__DVOR_AUDIO_DIAGNOSTICS__=()=>({context:AC?.state||'not-created',libraryReady:audioLibraryReady,loaded:Object.keys(audioBuffers),expected:Object.keys(AUDIO_FILES),zone:currentAudioZone(),music:activeAudioLoops.music?.key||null,ambience:activeAudioLoops.ambience?.key||null,buses:{music:settings.audio.music, musicMuted:settings.audio.musicMuted, musicEffective:settings.audio.musicMuted?0:settings.audio.music, ambience:settings.audio.ambience,effects:settings.audio.effects,spatial:settings.audio.spatial,signals:settings.audio.signals,ui:settings.audio.ui},speechAssets:0});
+window.__DVOR_PERFORMANCE_DIAGNOSTICS__=()=>({version:'V11.37',settings:JSON.parse(JSON.stringify(settings.graphics)),gpu:{...gpuDiagnostics},scene:debugSceneStats,renderer:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio()},shadowPolicy:{enabled:renderer.shadowMap.enabled,autoUpdate:renderer.shadowMap.autoUpdate,moon:moon.castShadow,flashlight:spot.castShadow}});
+window.__DVOR_AUDIO_DIAGNOSTICS__=()=>({context:AC?.state||'not-created',libraryReady:audioLibraryReady,loaded:Object.keys(audioBuffers),missing:Object.keys(AUDIO_FILES).filter(key=>!audioBuffers[key]),expected:Object.keys(AUDIO_FILES),zone:currentAudioZone(),music:activeAudioLoops.music?.key||null,ambience:activeAudioLoops.ambience?.key||null,buses:{master:settings.audio.master,music:settings.audio.music,musicMuted:settings.audio.musicMuted,musicEffective:settings.audio.musicMuted?0:settings.audio.music,ambience:settings.audio.ambience,effects:settings.audio.effects,spatial:settings.audio.spatial,signals:settings.audio.signals,ui:settings.audio.ui},limiter:audioLimiter?{thresholdDb:audioLimiter.threshold.value,ratio:audioLimiter.ratio.value}:null,speechAssets:0});
 window.__DVOR_SCENE_DIAGNOSTICS__=()=>{let orphanStairGroups=0,meshCount=0;scene.traverse(o=>{if(o.isGroup&&/^orphanStair/i.test(o.name))orphanStairGroups++;if(o.isMesh||o.isInstancedMesh)meshCount++});return {meshCount,sharedBoxGeometries:boxGeometryCache.size,sharedCylinderGeometries:cylinderGeometryCache.size,orphanStairGroups,cars:carGroups.length,anyaLoaded:childModelLoaded,anyaScareRecorded:!!entityState.scareDone,colliders:{aabb:AABB.length,obb:OBB.length,circle:CIRC.length},ground:window.__DVOR_GROUND_AUDIT__}};
 openSaveDatabase().then(db=>{if(db){persistentSaveAvailable=true;window.__DVOR_STORAGE_AVAILABLE__=true}});
-auditGroundContacts();auditTaskMarkers();updateClock();updateObjective();renderJournal();updateCompass();updateWatch();setupMainMenu();loop();
+auditGroundContacts();auditTaskMarkers();updateClock();updateObjective();renderJournal();updateCompass();updateWatch();setupMainMenu();
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(gameLoopRaf)cancelAnimationFrame(gameLoopRaf);gameLoopRaf=0;return;}
+ if(!gameLoopRaf){timer.getDelta();hasRenderedFrame=false;lastFrozenRenderState='';loop();}
+},{passive:true});
+loop();
 })();
-   window.__DVOR_READY__=true;window.__DVOR_BUILD__="11.36";
+   window.__DVOR_READY__=true;window.__DVOR_BUILD__="11.37";
    if(startButton){startButton.disabled=false;startButton.textContent='ACEITAR TURNO'}
    const storageOk=window.__DVOR_STORAGE_AVAILABLE__===true;
    setBootProgress(!storageOk?'MOTOR PRONTO · PARA SALVAR, USE O INICIALIZADOR LOCAL':(window.THREE.GLTFLoader?'MOTOR PRONTO · ACEITE O TURNO':'MOTOR PRONTO · MODELOS LOCAIS ATIVOS'));

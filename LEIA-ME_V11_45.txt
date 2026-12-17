@@ -1,0 +1,17 @@
+ДВОР — PATCH V11.45 · REMOÇÃO DAS PLACAS REPETIDAS
+
+Este ZIP contém SOMENTE o HTML principal atualizado, o relatório e o instalador.
+Não contém músicas, efeitos, texturas, modelos, saves ou arquivos antigos.
+
+APLICAÇÃO
+1. Extraia a pasta DVOR_V11_45_PATCH dentro da pasta raiz do jogo (a mesma que contém DVOR_Patio_V11_37_PTBR.html e assets/).
+2. No terminal, entre em DVOR_V11_45_PATCH e execute:
+   chmod +x APLICAR_CORRECAO_V11_45.sh
+   ./APLICAR_CORRECAO_V11_45.sh
+3. O instalador salva uma cópia do HTML atual em backups/ e substitui somente o HTML principal.
+4. Execute o jogo pelo inicializador V11.44 que você já possui.
+
+IMPORTANTE
+- Aplicar sobre a instalação V11.44 já corrigida para áudio.
+- O patch não toca na pasta assets/audio; suas 5 músicas, 8 ambiências e 13 efeitos permanecem exatamente como estão.
+- Não extraia o patch sobre uma pasta de backup ou sobre a versão V11.42.
