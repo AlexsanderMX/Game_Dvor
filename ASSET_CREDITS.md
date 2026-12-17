@@ -1,4 +1,4 @@
-# Créditos de recursos — ДВОР V11.11
+# Créditos de recursos — ДВОР V11.31 (base de assets herdada da V11.30)
 
 ## Novos modelos 3D
 
@@ -16,7 +16,7 @@ Os arquivos são baixados por `baixar_modelos_3d.sh` para `modelos/props/`. O sc
 - Texturas: Poly Haven e ambientCG — CC0.
 - Quaternius — Quaternius Asset License; uso permitido em jogos e projetos pessoais/comerciais, sem necessidade de crédito, observada a restrição de redistribuir o asset isolado.
 
-## Correção de arquitetura V11.11
+## Correção de arquitetura V11.20
 
 Nenhum asset externo novo foi incorporado nesta correção. A porta falsa no fundo do vestíbulo e o painel de parede que a preenchia foram removidos; a única folha funcional fica no vão da fachada.
 
@@ -26,3 +26,12 @@ Nenhum asset externo novo foi incorporado nesta correção. A porta falsa no fun
 
 ## Sala de energia V11.15
 A sala técnica, o quadro de distribuição, gerador e transformador foram modelados proceduralmente no código do jogo para esta versão; não são assets externos.
+
+## Áudio original — V11.34
+
+Todas as faixas e efeitos em `assets/audio/` foram sintetizados originalmente para ДВОР a partir de osciladores, ruído filtrado, envelopes e ressonâncias. Não foram utilizados samples de terceiros. Os OGG são recursos de runtime e os WAV em `assets/audio/master/` são os masters PCM. Ferramentas utilizadas no processo de autoria: Python, NumPy, SciPy e FFmpeg/libvorbis; não são dependências do jogo em execução.
+
+
+## V11.36 — ambiências revistas
+
+As oito ambiências foram sintetizadas proceduralmente para este projeto, sem samples de terceiros. O vento externo e as texturas de ambiente foram gerados com ruído filtrado de baixa/média frequência, envelopes de rajada e estéreo derivado do próprio sinal, sem camada lateral de ruído branco independente. Não há vozes, falas ou vocais.

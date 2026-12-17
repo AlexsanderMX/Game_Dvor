@@ -30,7 +30,7 @@ for asset in assets:
         continue
     temp = target.with_suffix(target.suffix + ".part")
     print(f"[DOWNLOAD] {asset['name']}...")
-    request = Request(asset["url"], headers={"User-Agent": "DVOR-Patio/11.11 asset downloader"})
+    request = Request(asset["url"], headers={"User-Agent": "DVOR-Patio/11.31 asset downloader"})
     try:
         with urlopen(request, timeout=90) as response, temp.open("wb") as output:
             while True:
@@ -47,5 +47,5 @@ for asset in assets:
         temp.unlink(missing_ok=True)
         raise SystemExit(f"[ERRO] Não foi possível obter {asset['name']}: {error}\nVerifique a conexão e execute novamente.")
 
-print("\nModelos instalados e verificados. Inicie o jogo com INICIAR_DVOR_V11_11.sh.")
+print("\nModelos instalados e verificados. Inicie o jogo com INICIAR_DVOR_V11_31.sh.")
 PY

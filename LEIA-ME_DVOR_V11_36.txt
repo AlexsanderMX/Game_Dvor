@@ -1,0 +1,23 @@
+ДВОР — PÁTIO · V11.36
+
+CORREÇÕES DESTA VERSÃO
+- Corrigido o processamento das texturas de Anya: o jogo preserva os mapas originais do modelo GLTF em vez de convertê-los em uma textura de canvas em escala de cinza.
+- A folha de documentos agora cabe na tela e permite rolagem independente do texto.
+- A leitura funciona com roda do mouse, gesto vertical em telas sensíveis ao toque e teclado (setas, PageUp/PageDown, Espaço, Home e End).
+- Revisada a mixagem: o chiado estéreo contínuo foi removido das oito ambiências; o pátio agora usa vento noturno natural, com rajadas suaves. A música ficou mais baixa e ganhou slider, botões − / + e mute independente.
+- Narrativa, rondas, finais, efeitos narrativos e sistemas de gameplay preservados.
+
+COMO EXECUTAR NO ARCH LINUX
+1. Extraia o ZIP.
+2. Entre na pasta DVOR_Patio_V11_36_Audio_Pacote.
+3. Execute: chmod +x INICIAR_DVOR_V11_36.sh
+4. Execute: ./INICIAR_DVOR_V11_36.sh
+
+Requisito: Python 3. O inicializador abre um servidor HTTP local em 127.0.0.1:8036.
+
+OBSERVAÇÃO SOBRE ANYA
+O modelo 3D é obtido de uma CDN externa. É necessária conexão com a internet para carregá-lo. A validação visual da textura deve ser feita no jogo em execução com acesso à CDN.
+
+Consulte DVOR_FIX_REPORT_V11_36.md para detalhes técnicos e limitações de teste.
+
+Áudio: em CONFIGURAÇÕES → ÁUDIO, use o slider ou − / + para ajustar a música; “Silenciar somente a música” mantém vento, ambiência e efeitos ativos.
